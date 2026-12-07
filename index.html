@@ -43,8 +43,10 @@ main:before{content:'';position:absolute;z-index:-1;inset:0;background:linear-gr
 nav{position:sticky;bottom:max(7px,env(safe-area-inset-bottom));left:auto;transform:none;width:100%;margin:14px auto 0;padding:7px;border-radius:40px;z-index:2}
 nav button{min-height:clamp(48px,7svh,72px);border-radius:34px;color:var(--ink);font-weight:600}nav button.active{color:white}
 @media(prefers-color-scheme:dark){main:before{background:transparent}.banner,#calendar>.panel{background:var(--glass)}.day{background:var(--field);color:var(--ink)}.hero h1{opacity:1;background:var(--field)}}
+.cover{container-type:size;height:100vh;height:100dvh;margin-inline:auto;min-height:0}.cover-scene{position:absolute;isolation:isolate;width:max(100cqw,48.375cqh);aspect-ratio:536/1108;top:50%;left:50%;transform:translate(-50%,-50%)}.cover-scene .art{background-size:cover}.cover #enter{left:16.3%;width:67.4%;top:77.5%;height:8.7%;min-height:0}.cover:after{display:none}
+@container (min-aspect-ratio: 3/4){.cover-scene{width:min(100cqw,65cqh)}}
 </style></head><body>
-<section class="cover" id="cover"><div class="art"></div><div class="cover-title"><h1>규우</h1><div class="brand">GyuWoo</div></div><button class="primary" id="enter">시작하기</button></section>
+<section class="cover" id="cover"><div class="cover-scene"><div class="art"></div><div class="cover-title"><h1>규우</h1><div class="brand">GyuWoo</div></div><button class="primary" id="enter">시작하기</button></div></section>
 <main hidden id="app"><header class="hero"><div class="art"></div><h1>규우</h1></header><div class="banner glass"><strong id="count"></strong><button id="note"></button></div>
 <section id="calendar"><div class="panel glass"><div class="monthbar"><div class="monthswitch"><button id="prev" aria-label="이전 달">‹</button><h2 id="month"></h2><button id="next" aria-label="다음 달">›</button></div><div class="legend" id="legend"></div></div><div class="grid" id="grid"></div><div class="agenda-block"><div class="bar"><h2 id="chosen"></h2><button id="addEvent">＋ 일정</button></div><div id="agenda"></div></div></div></section>
 <section hidden class="panel glass" id="tasks"><div class="bar"><h2>함께 할 일</h2><button id="addTodo">＋ 추가</button></div><div id="todos"></div></section>
