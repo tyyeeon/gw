@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="뀨유"><meta name="theme-color" content="#cdeee9" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#132f38" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="apple-touch-icon.png"><link rel="manifest" href="manifest.json"><title>뀨유 · GyuWoo</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="뀨유"><meta id="themeColorLight" name="theme-color" content="#cdeee9" media="(prefers-color-scheme: light)"><meta id="themeColorDark" name="theme-color" content="#132f38" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="apple-touch-icon.png"><link rel="manifest" href="manifest.json"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;600&display=swap"><script>try{var t=JSON.parse(localStorage.getItem('gyuwoo.v1.theme')||'"glass"');document.documentElement.dataset.theme=t==='paper'?'paper':'glass'}catch(e){document.documentElement.dataset.theme='glass'}</script><title>뀨유 · GyuWoo</title>
 <style>
 *{box-sizing:border-box}
 html{height:100%}
@@ -406,12 +406,308 @@ label input[type=checkbox]{display:inline;width:auto;margin:0}
   .day small{right:2px;top:2px}
 }
 
+/* ================= theme picker (settings) ================= */
+.theme-head{display:flex;align-items:center;gap:9px;min-height:44px;padding:3px 2px;color:var(--ink)}
+.theme-head b{font-size:14.5px;font-weight:700;letter-spacing:-.02em}
+.theme-head small{margin-left:auto;font-size:12px;color:var(--soft);white-space:nowrap}
+.theme-opts{display:flex;gap:7px;padding:2px 1px 9px}
+.theme-opt{position:relative;flex:1;display:flex;flex-direction:column;gap:6px;align-items:flex-start;min-height:0;padding:7px;border-radius:14px;text-align:left;color:var(--ink);background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(255,255,255,.34));border:1.5px solid rgba(255,255,255,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+.theme-opt .sw{display:block;width:100%;height:30px;border-radius:9px}
+.sw-glass{background:linear-gradient(150deg,#ddf7f1 0%,#a8e4ee 52%,#78cfe0 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.sw-paper{background:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 6.5px,rgba(212,186,180,.45) 6.5px 7.5px),linear-gradient(150deg,#fffdfa 0%,#fdf6f1 55%,#f7eae7 100%);box-shadow:inset 0 0 0 1px #ece2dc,inset 0 1px 0 #fff;background-position:0 3px,0 0}
+.theme-opt b{font-size:12.5px;font-weight:700;letter-spacing:-.02em}
+.theme-opt[aria-pressed=true]{border-color:#2fb6b4;box-shadow:inset 0 0 0 1px rgba(47,182,180,.3),0 4px 12px rgba(20,150,155,.12)}
+.theme-opt[aria-pressed=true]::after{content:'✓';position:absolute;right:5px;top:5px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;line-height:1;color:#fff;background:#2fb6b4;box-shadow:0 2px 6px rgba(20,150,155,.32)}
+@media(prefers-color-scheme:dark){
+  html:not([data-theme="paper"]) .theme-opt{background:linear-gradient(160deg,rgba(58,104,112,.5),rgba(30,74,86,.42));border-color:rgba(150,215,220,.26)}
+  html:not([data-theme="paper"]) .theme-opt[aria-pressed=true]{border-color:#7fe0d8}
+}
+.paper-logo,.paper-brush,.ico-paper{display:none}
+
+/* ================= paper diary theme ================= */
+html[data-theme="paper"]{
+  color-scheme:light;
+  --paper-bg-white:#FFFFFF;--paper-bg-ivory:#FCFAF7;--paper-bg-beige:#F5F0E9;--paper-bg-pink:#FDF4F4;
+  --paper-card:#FFFFFF;--paper-line:#E8E3DF;--paper-ink:#252321;--paper-muted:#6E6864;
+  --paper-accent:#C58F90;--paper-accent-ink:#8F5359;--paper-selected:#F8E9E9;
+  --paper-date-ring:#B97D80;--paper-checkbox:#B97D80;
+  --paper-us-bg:#F7E5E7;--paper-us-ink:#8E4C58;
+  --paper-gyu-bg:#EAF0E4;--paper-gyu-ink:#4F6449;
+  --paper-woo-bg:#E7EDF5;--paper-woo-ink:#475F80;
+  --paper-texture:url("assets/paper/paper-texture.webp");
+  --paper-font-heading:"Nanum Pen Script","Apple SD Gothic Neo",cursive;
+  --paper-font-body:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+  --ink:var(--paper-ink);--soft:var(--paper-muted);--accent:var(--paper-accent-ink);
+  --line:var(--paper-line);--line-soft:#F1ECE7;--divider:var(--paper-line);
+  --glow:none;--top-tint:#FCFAF7;
+}
+html[data-theme="paper"] body{
+  color:var(--paper-ink);
+  font-family:var(--paper-font-body);
+  background:#FCFAF7 linear-gradient(180deg,#FCFAF7 0%,#FBF9F6 46%,#F7F2EE 100%) fixed;
+  -webkit-font-smoothing:antialiased;
+}
+html[data-theme="paper"] body::before{
+  opacity:.5;filter:none;background:var(--paper-texture) repeat;background-size:256px 256px;
+}
+html[data-theme="paper"] body::after{display:none}
+html[data-theme="paper"] .Us{--o:var(--paper-us-ink)}
+html[data-theme="paper"] .Gyu{--o:var(--paper-gyu-ink)}
+html[data-theme="paper"] .Woo{--o:var(--paper-woo-ink)}
+
+/* --- surfaces: paper instead of glass --- */
+html[data-theme="paper"] .glass,html[data-theme="paper"] .banner,html[data-theme="paper"] .legend,html[data-theme="paper"] dialog,html[data-theme="paper"] .agenda-block{
+  background:#FFFFFF;border:1px solid var(--paper-line);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  box-shadow:0 1px 0 rgba(37,35,33,.02),0 8px 20px rgba(96,78,66,.05);
+}
+html[data-theme="paper"] #calendar>.panel,html[data-theme="paper"] #schedule>.panel,html[data-theme="paper"] #settingsPage>.panel{
+  background:none;border:0;border-radius:0;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+html[data-theme="paper"] #calendar>.panel,html[data-theme="paper"] #schedule>.panel{padding:2px 2px 0}
+html[data-theme="paper"] #settingsPage>.panel{
+  padding:14px 2px 16px;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14px,#000 100%);
+  mask-image:linear-gradient(180deg,transparent 0,#000 14px,#000 100%);
+}
+
+/* --- cover --- */
+html[data-theme="paper"] .cover{background:#FCFAF7 var(--paper-texture) repeat;background-size:256px 256px}
+html[data-theme="paper"] .cover .art{display:none}
+html[data-theme="paper"] .cover::after{display:none}
+html[data-theme="paper"] .cover-scene{justify-content:center;gap:0;padding-bottom:max(11svh,40px)}
+html[data-theme="paper"] .cover-title{
+  width:auto;max-width:none;padding:0;background:none;border:0;border-radius:0;
+  -webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;color:var(--paper-ink);
+}
+html[data-theme="paper"] .cover-title h1{display:none}
+html[data-theme="paper"] .cover-logo{display:block;width:min(62%,250px);height:auto;margin:0 auto}
+html[data-theme="paper"] .cover-brush{display:block;width:min(54%,205px);height:auto;margin:4px auto 0}
+html[data-theme="paper"] .cover .brand{margin:14px 0 0;font-size:11.5px;font-weight:500;letter-spacing:.42em;color:var(--paper-muted)}
+html[data-theme="paper"] #enter{
+  margin-top:34px;color:var(--paper-ink);font-size:17px;font-weight:600;letter-spacing:.01em;
+  background:#FFFFFF;border:1px solid var(--paper-date-ring);
+  box-shadow:0 8px 20px rgba(185,125,128,.15),inset 0 1px 0 #fff;
+}
+
+/* --- header --- */
+html[data-theme="paper"] .hero{
+  height:calc(var(--sat) + clamp(58px,8.4dvh,76px));
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;
+  padding:0 4px 0;margin:0 -10px;
+}
+html[data-theme="paper"] .hero .art{display:none}
+html[data-theme="paper"] .hero h1{display:none}
+html[data-theme="paper"] .hero-logo{display:block;width:74px;height:auto;margin-left:10px}
+html[data-theme="paper"] .hero-brush{display:block;width:58px;height:auto;margin:-6px 0 4px 14px}
+
+/* --- d-day pill --- */
+html[data-theme="paper"] .banner{margin-top:2px;min-height:38px;border-radius:999px;box-shadow:none;background:#FFFFFF}
+html[data-theme="paper"] .banner strong{color:var(--paper-accent-ink);font-weight:600}
+html[data-theme="paper"] .banner button{color:var(--paper-muted);font-weight:500}
+
+/* --- month --- */
+html[data-theme="paper"] #calendar{margin-top:4px}
+html[data-theme="paper"] .monthbar{min-height:50px;margin:0 0 2px;padding:0 4px}
+html[data-theme="paper"] .monthswitch{gap:5px;min-width:0}
+html[data-theme="paper"] .monthswitch h2{
+  position:relative;flex:0 1 auto;min-width:0;
+  font-family:var(--paper-font-heading);font-size:37px;font-weight:400;letter-spacing:.01em;line-height:1.08;color:var(--paper-ink);
+  padding:0 2px 10px;
+}
+html[data-theme="paper"] .monthswitch h2::after{
+  content:'';position:absolute;right:-6px;bottom:-5px;width:104px;height:25px;pointer-events:none;
+  background:url("assets/paper/brush-pink.svg") no-repeat center/contain;
+}
+html[data-theme="paper"] .monthswitch button{min-width:24px;font-size:19px;color:#B5A7A0}
+html[data-theme="paper"] .legend{background:none;border:0;box-shadow:none;border-radius:0;padding:0;gap:9px;font-size:11px;font-weight:500;color:var(--paper-muted)}
+html[data-theme="paper"] .legend .dot{width:5px;height:5px;margin-right:3px;box-shadow:none;vertical-align:1px}
+
+/* --- grid --- */
+html[data-theme="paper"] .grid{grid-template-rows:26px;grid-auto-rows:minmax(0,1fr);gap:0 2px}
+html[data-theme="paper"] .grid::before{
+  inset:26px 0 auto;height:1px;border:0;border-radius:0;background:var(--paper-line);box-shadow:none;
+}
+html[data-theme="paper"] .weekday{height:26px;font-size:11px;font-weight:500;letter-spacing:.05em;color:var(--paper-muted);opacity:1}
+html[data-theme="paper"] .day{
+  padding:4px 2px 3px;border:0;border-radius:10px;background:none;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  align-items:center;justify-content:center;gap:0;
+  color:var(--paper-ink);font-size:13px;
+}
+html[data-theme="paper"] .day b{
+  display:grid;place-items:center;width:26px;height:26px;margin:1px 0 1px;border-radius:50%;
+  font-size:14px;font-weight:500;line-height:1;letter-spacing:0;
+}
+html[data-theme="paper"] .day.today b{color:var(--paper-accent-ink);font-weight:700}
+html[data-theme="paper"] .day.other{opacity:.32}
+html[data-theme="paper"] .day[aria-pressed=true]{
+  color:var(--paper-ink);background:none;border:0;border-radius:10px;box-shadow:none;transform:none;
+}
+html[data-theme="paper"] .day[aria-pressed=true] b{
+  color:var(--paper-accent-ink);font-weight:600;background:var(--paper-selected);
+  box-shadow:inset 0 0 0 1.5px var(--paper-date-ring);
+}
+html[data-theme="paper"] .day .ev{
+  width:100%;font-size:9px;line-height:1.3;font-weight:500;letter-spacing:-.03em;
+  color:var(--o);opacity:1;text-align:center;
+}
+html[data-theme="paper"] .day .ev .dot{width:3.5px;height:3.5px;margin-right:2px;vertical-align:.4px;box-shadow:none}
+html[data-theme="paper"] .day small{position:static;align-self:center;margin-top:1px;font-size:8px;color:var(--paper-muted);opacity:.9;line-height:1.1}
+
+/* --- schedule --- */
+html[data-theme="paper"] #schedule{margin-top:4px}
+html[data-theme="paper"] .sched-head{gap:7px;padding:2px 4px 0}
+html[data-theme="paper"] .sched-head h2{font-family:var(--paper-font-heading);font-size:26px;font-weight:400;letter-spacing:.01em;line-height:1.2;padding-left:0}
+html[data-theme="paper"] .seg{background:none;border:0;border-bottom:1px solid var(--paper-line);border-radius:0;box-shadow:none;padding:0;gap:0}
+html[data-theme="paper"] .seg button{min-height:40px;border-radius:0;font-size:13.5px;font-weight:500;color:var(--paper-muted);opacity:1}
+html[data-theme="paper"] .seg button+button::before{left:0;height:11px;background:var(--paper-line);opacity:.85}
+html[data-theme="paper"] .seg button.on{
+  color:var(--paper-accent-ink);opacity:1;font-weight:600;background:none;box-shadow:none;
+}
+html[data-theme="paper"] .seg button.on::before{content:none}
+html[data-theme="paper"] .seg button.on::after{
+  content:'';position:absolute;left:24%;right:24%;bottom:-1px;height:2px;border-radius:2px;background:var(--paper-date-ring);
+}
+html[data-theme="paper"] .sched-body{margin-top:4px}
+html[data-theme="paper"] .wdays{background:none;border:0;box-shadow:none;padding:2px 0;gap:0}
+html[data-theme="paper"] .wday+.wday::before{content:none}
+html[data-theme="paper"] .wday{min-height:52px;border-radius:12px;color:var(--paper-ink);gap:2px}
+html[data-theme="paper"] .wday i{font-size:10px;font-weight:500;color:var(--paper-muted);opacity:1}
+html[data-theme="paper"] .wday b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font-size:15.5px;font-weight:500;letter-spacing:0;color:var(--paper-ink)}
+html[data-theme="paper"] .wday.today b{color:var(--paper-accent-ink)}
+html[data-theme="paper"] .wday.on{color:var(--paper-ink);background:none;box-shadow:none}
+html[data-theme="paper"] .wday.on b{background:var(--paper-selected);color:var(--paper-accent-ink);box-shadow:inset 0 0 0 1.5px var(--paper-date-ring);font-weight:600}
+html[data-theme="paper"] .wday.on i{color:var(--paper-accent-ink);opacity:1}
+html[data-theme="paper"] .wnav{font-size:18px;color:#B5A7A0}
+html[data-theme="paper"] .dayhead strong{min-width:auto;font-family:var(--paper-font-heading);font-size:22px;font-weight:400;letter-spacing:.01em;color:var(--paper-ink)}
+html[data-theme="paper"] .list{padding:2px 2px 74px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12px,#000 100%);mask-image:linear-gradient(180deg,transparent 0,#000 12px,#000 100%)}
+html[data-theme="paper"] .dghead{padding:13px 2px 4px;font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--paper-muted)}
+html[data-theme="paper"] .list .row{
+  margin:4px 0;padding:10px 10px 10px 11px;border:0;border-radius:11px;
+  background:var(--paper-bg-pink);
+}
+html[data-theme="paper"] .list .row::before{
+  content:'';width:3px;height:26px;border-radius:3px;background:#E7CDCD;
+  -webkit-mask:none;mask:none;opacity:1;
+}
+html[data-theme="paper"] .list .row b{
+  padding-right:10px;border-right:1px solid #EFDCDC;
+  font-size:12.5px;font-weight:600;color:var(--paper-accent-ink);font-variant-numeric:tabular-nums;
+}
+html[data-theme="paper"] .list .row .grow{font-size:14px;font-weight:500;color:var(--paper-ink)}
+html[data-theme="paper"] .list .row small{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--paper-muted)}
+html[data-theme="paper"] .list .row small .dot{width:5px;height:5px;margin-right:0;box-shadow:none}
+html[data-theme="paper"] .empty{padding:26px 2px;font-size:13px;color:var(--paper-muted)}
+html[data-theme="paper"] #todoBody .bar h2{display:flex;align-items:baseline;gap:7px;font-family:var(--paper-font-heading);font-size:26px;font-weight:400;letter-spacing:.01em;line-height:1.2;color:var(--paper-ink)}
+html[data-theme="paper"] #todoBody .bar h2 small{font-family:var(--paper-font-body);font-size:11.5px;font-weight:500;color:var(--paper-muted);padding-left:0}
+
+/* --- paper checks / tasks --- */
+html[data-theme="paper"] #todos .row{background:none;border:0;border-bottom:1px solid var(--paper-line);border-radius:0;margin:0;padding:11px 2px}
+html[data-theme="paper"] #todos .row::before{content:none}
+html[data-theme="paper"] #todos .row:last-child{border-bottom:0}
+html[data-theme="paper"] #todos .row input{
+  width:20px;height:20px;border-radius:6px;border:1.3px solid #CFC3BC;background:#FFFFFF;box-shadow:none;
+}
+html[data-theme="paper"] #todos .row input:checked{
+  border-color:var(--paper-checkbox);background:var(--paper-checkbox);box-shadow:none;
+}
+html[data-theme="paper"] #todos .row input:checked::after{background:#fff;mask-size:13px;-webkit-mask-size:13px}
+html[data-theme="paper"] #todos .row button{font-size:17px;color:#C3B6AE}
+html[data-theme="paper"] .done{text-decoration-color:var(--paper-muted);opacity:.5}
+
+/* --- fab --- */
+html[data-theme="paper"] .fab{
+  color:var(--paper-accent-ink);background:#FDF2F2;border:1px solid #EBD6D6;
+  box-shadow:0 8px 18px rgba(185,125,128,.16);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+html[data-theme="paper"] .fab span{font-size:20px;font-weight:400;opacity:1}
+
+/* --- bottom tabs --- */
+html[data-theme="paper"] nav{
+  padding:6px;border-radius:26px;background:#FFFFFF;border:1px solid var(--paper-line);
+  box-shadow:0 2px 16px rgba(96,78,66,.08);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+html[data-theme="paper"] nav button{
+  position:relative;isolation:isolate;gap:3px;min-height:54px;border-radius:20px;
+  font-size:11px;font-weight:500;letter-spacing:-.01em;color:var(--paper-muted);opacity:1;
+}
+html[data-theme="paper"] nav .ico-glass{display:none}
+html[data-theme="paper"] nav .ico-paper{display:inline-block;width:21px;height:21px}
+html[data-theme="paper"] nav button.active{color:var(--paper-accent-ink);background:none;box-shadow:none;opacity:1;font-weight:600}
+html[data-theme="paper"] nav button.active::before{
+  content:'';position:absolute;z-index:-1;left:50%;top:4px;transform:translateX(-50%);
+  width:44px;height:31px;border-radius:999px;background:var(--paper-selected);
+}
+
+/* --- settings --- */
+html[data-theme="paper"] .page-title{
+  font-family:var(--paper-font-heading);font-size:30px;font-weight:400;letter-spacing:.01em;line-height:1.2;padding:0 4px 8px;color:var(--paper-ink);
+}
+html[data-theme="paper"] #settingsPage>.panel{gap:8px}
+html[data-theme="paper"] .set-card{background:#FFFFFF;border:1px solid var(--paper-line);border-radius:16px;padding:2px 10px;box-shadow:0 1px 0 rgba(37,35,33,.02)}
+html[data-theme="paper"] .theme-card{padding:2px 10px 0}
+html[data-theme="paper"] .theme-head{border-bottom:0;min-height:42px}
+html[data-theme="paper"] .theme-head b{font-weight:600;letter-spacing:-.01em}
+html[data-theme="paper"] .theme-head small{font-weight:400;color:var(--paper-muted)}
+html[data-theme="paper"] .theme-opt{background:#FFFDFB;border:1px solid var(--paper-line);border-radius:12px;box-shadow:none;padding:6px}
+html[data-theme="paper"] .theme-opt b{font-size:12px;font-weight:600;color:var(--paper-ink)}
+html[data-theme="paper"] .theme-opt[aria-pressed=true]{border-color:var(--paper-date-ring);box-shadow:0 0 0 1px rgba(185,125,128,.3)}
+html[data-theme="paper"] .theme-opt[aria-pressed=true]::after{background:var(--paper-date-ring);box-shadow:0 2px 6px rgba(185,125,128,.3)}
+html[data-theme="paper"] .set-head,html[data-theme="paper"] .set-row{border-color:var(--paper-line)}
+html[data-theme="paper"] .tile{
+  width:33px;height:33px;border-radius:9px;color:var(--paper-accent-ink);
+  background:var(--paper-bg-ivory);box-shadow:inset 0 0 0 1px var(--paper-line);
+}
+html[data-theme="paper"] .tile svg{width:18px;height:18px}
+html[data-theme="paper"] .set-row b,html[data-theme="paper"] .set-head b{font-weight:600;letter-spacing:-.01em}
+html[data-theme="paper"] .set-row small,html[data-theme="paper"] .set-head small{font-weight:400;color:var(--paper-muted)}
+html[data-theme="paper"] .set-row i,html[data-theme="paper"] .chev{color:#C4B7AF}
+html[data-theme="paper"] .pill{background:#FFFFFF;color:var(--paper-accent-ink);border:1px solid var(--paper-date-ring);box-shadow:none;font-weight:600}
+html[data-theme="paper"] .seg.small{background:none;border:0;box-shadow:none;border-radius:0;padding:0;gap:2px}
+html[data-theme="paper"] .seg.small button{min-height:30px;padding:0 11px;border-radius:999px;font-size:12px;font-weight:500;color:var(--paper-muted);opacity:1}
+html[data-theme="paper"] .seg.small button.on{background:var(--paper-accent);color:#FFFFFF;font-weight:600}
+html[data-theme="paper"] .seg.small button.on::after{content:none}
+html[data-theme="paper"] .seg.small button+button::before{content:none}
+
+/* --- dialog / toast --- */
+html[data-theme="paper"] dialog{width:min(92%,420px);border-radius:20px;background:#FFFDFB;border:1px solid var(--paper-line);box-shadow:0 20px 44px rgba(60,45,40,.16)}
+html[data-theme="paper"] dialog::backdrop{background:rgba(60,50,45,.28);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+html[data-theme="paper"] dialog h2{font-family:var(--paper-font-heading);font-size:24px;font-weight:400;letter-spacing:.01em}
+html[data-theme="paper"] dialog #close{color:#B5A7A0}
+html[data-theme="paper"] label{color:var(--paper-muted);font-weight:500}
+html[data-theme="paper"] label input,html[data-theme="paper"] label textarea,html[data-theme="paper"] label select{
+  background:#FFFFFF;border:1px solid var(--paper-line);border-radius:10px;box-shadow:none;color:var(--paper-ink);
+}
+html[data-theme="paper"] .primary{background:var(--paper-accent);border:1px solid var(--paper-accent);border-radius:999px;color:#FFFFFF;box-shadow:none;font-weight:600}
+html[data-theme="paper"] #status{
+  background:#FFFDF9;border:1px solid var(--paper-line);border-radius:14px;color:var(--paper-ink);
+  box-shadow:0 12px 28px rgba(60,45,40,.12);-webkit-backdrop-filter:none;backdrop-filter:none;
+}
+html[data-theme="paper"] .error{color:#B4575C}
+html[data-theme="paper"] .danger{color:#B4575C}
+
+/* --- paper: small screens --- */
+@media(max-height:700px){
+  html[data-theme="paper"] .hero{height:calc(var(--sat) + 56px)}
+  html[data-theme="paper"] .monthswitch h2{font-size:31px}
+}
+@media(max-width:360px){
+  html[data-theme="paper"] .monthswitch h2{font-size:29px}
+  html[data-theme="paper"] .day .ev{font-size:8.5px}
+}
+
 </style></head><body>
-<section class="cover" id="cover"><div class="cover-scene"><div class="art"></div><div class="cover-title"><h1>뀨유</h1><div class="brand">GyuWoo</div></div><button class="primary" id="enter">시작하기</button></div></section>
-<main hidden id="app"><header class="hero"><div class="art"></div><h1>뀨유</h1></header><div class="banner glass"><strong id="count"></strong><button id="note"></button></div>
+<section class="cover" id="cover"><div class="cover-scene"><div class="art"></div><div class="cover-title"><h1>뀨유</h1><img class="paper-logo cover-logo" src="assets/paper/logo-kyuyu.svg" alt="뀨유"><img class="paper-brush cover-brush" src="assets/paper/brush-pink.svg" alt=""><div class="brand">GyuWoo</div></div><button class="primary" id="enter">시작하기</button></div></section>
+<main hidden id="app"><header class="hero"><div class="art"></div><h1>뀨유</h1><img class="paper-logo hero-logo" src="assets/paper/logo-kyuyu.svg" alt="뀨유"><img class="paper-brush hero-brush" src="assets/paper/brush-pink.svg" alt=""></header><div class="banner glass"><strong id="count"></strong><button id="note"></button></div>
 <section id="calendar"><div class="panel glass"><div class="monthbar"><div class="monthswitch"><button id="prev" aria-label="이전 달">‹</button><h2 id="month"></h2><button id="next" aria-label="다음 달">›</button></div><div class="legend" id="legend"></div></div><div class="grid" id="grid"></div></div></section>
 <section hidden id="schedule"><div class="panel glass"><div class="sched-head"><h2>일정</h2><div class="seg" id="seg"><button data-view="week">주간</button><button data-view="day">일간</button><button data-view="todos">할 일</button></div></div><div class="sched-body" id="weekBody"><div class="weekstrip"><button class="wnav" id="wPrev" aria-label="이전 주">‹</button><div class="wdays" id="wdays"></div><button class="wnav" id="wNext" aria-label="다음 주">›</button></div><div class="list" id="weekList"></div></div><div class="sched-body" id="dayBody" hidden><div class="dayhead"><button class="wnav" id="dPrev" aria-label="이전 날">‹</button><strong id="dayLabel"></strong><button class="wnav" id="dNext" aria-label="다음 날">›</button></div><div class="list" id="dayList"></div></div><div class="sched-body" id="todoBody" hidden><div class="bar"><h2 id="todoTitle">함께 할 일</h2></div><div class="list" id="todos"></div></div></div></section>
 <section hidden id="settingsPage"><div class="panel glass"><h2 class="page-title">설정</h2>
+<div class="set-card theme-card"><div class="theme-head"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="9.2" cy="9.6" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.8" cy="9.6" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="14.6" r="1.1" fill="currentColor" stroke="none"/></svg></div><b>테마</b><small>홈 화면 분위기</small></div>
+<div class="theme-opts" id="themeOpts"><button class="theme-opt" data-theme-opt="glass" aria-pressed="true"><i class="sw sw-glass"></i><b>물빛 유리</b></button><button class="theme-opt" data-theme-opt="paper" aria-pressed="false"><i class="sw sw-paper"></i><b>종이 다이어리</b></button></div></div>
 <div class="set-card"><div class="set-row"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/><circle cx="9" cy="6.5" r="1.8" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.8" fill="currentColor" stroke="none"/><circle cx="8" cy="17.5" r="1.8" fill="currentColor" stroke="none"/></svg></div><b>시작 화면</b><div class="seg small" id="startSeg"><button data-start="cover">표지</button><button data-start="calendar">달력</button><button data-start="schedule">일정</button></div></div></div>
 <div class="set-card"><div class="set-row"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></div><div class="col"><b>새로고침</b><small id="lastSync">마지막 불러옴 —</small></div><button class="pill" id="refreshBtn">새로고침</button></div></div>
 <div class="set-card"><div class="set-head"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 3 .9-1.6h3.2L14.5 3l2 .8 1.9-.3 1.6 2.8L18.8 8l.8 2-.3 1.9 2.8 1.6v3.2L19.3 18l-.8 2-1.7 1.2-1.9-.3-2 .8-.9 1.6h-3.2L7.9 21l-2-.8-1.9.3-1.6-2.8L3.6 16l-.8-2 .3-1.9-2.8-1.6V7.3L3.9 6l.8-2 1.7-1.2 1.9.3Z" transform="translate(1 0)"/><circle cx="12" cy="12" r="3"/></svg></div><b>관리</b><button class="chev" id="manageToggle" aria-label="관리 접기/펴기">⌃</button></div>
@@ -423,7 +719,7 @@ label input[type=checkbox]{display:inline;width:auto;margin:0}
 <div class="set-row"><span>앱 버전</span><small>뀨유 v1.0</small></div></div>
 </div></section>
 <button class="fab" id="fab"><span aria-hidden="true">＋</span><b id="fabLabel">일정</b></button>
-<nav><button id="calTab"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M4 11h16m-12 4h2m4 0h2"/></svg>달력</button><button id="schedTab"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>일정</button><button id="setTab"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 3 1-2h4l1 2 2 1 2 .2 2 3-1 2v3l1 2-2 4-2 .2-2 1-1 2h-4l-1-2-2-1-2-.2-2-4 1-2v-3l-1-2 2-3L7 4Z" transform="translate(0 1)"/><circle cx="12" cy="12" r="3"/></svg>설정</button></nav></main>
+<nav><button id="calTab"><svg class="ico-glass" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M4 11h16m-12 4h2m4 0h2"/></svg><svg class="ico-paper" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M7.5 3v5M16.5 3v5M3.5 10h17M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg>달력</button><button id="schedTab"><svg class="ico-glass" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><svg class="ico-paper" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 6.5H20M8.5 12H20M8.5 17.5H20M3.5 6.5h.01M3.5 12h.01M3.5 17.5h.01"/></svg>일정</button><button id="setTab"><svg class="ico-glass" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 3 1-2h4l1 2 2 1 2 .2 2 3-1 2v3l1 2-2 4-2 .2-2 1-1 2h-4l-1-2-2-1-2-.2-2-4 1-2v-3l-1-2 2-3L7 4Z" transform="translate(0 1)"/><circle cx="12" cy="12" r="3"/></svg><svg class="ico-paper" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M10 3.5h4l.5 2.5 1.7 1 2.4-.8 2 3.5-1.9 1.7v2.2l1.9 1.7-2 3.5-2.4-.8-1.7 1-.5 2.5h-4l-.5-2.5-1.7-1-2.4.8-2-3.5 1.9-1.7v-2.2L3.4 9.7l2-3.5 2.4.8 1.7-1z"/></svg>설정</button></nav></main>
 <dialog id="dlg"><form id="form"><div class="bar"><h2 id="heading"></h2><button type="button" id="close" aria-label="닫기">×</button></div><div id="fields"></div><p class="error" id="error" role="alert"></p><div class="actions"><button hidden type="button" class="danger" id="del">삭제</button><button class="primary" id="save">저장</button></div></form></dialog><div hidden id="status" role="status"></div>
 <script>
 'use strict';
@@ -439,6 +735,14 @@ async function copyText(t){try{await navigator.clipboard.writeText(t);return tru
 const blank=()=>({events:[],todos:[],settings:{startDate:'',coupleNote:''}});
 let config=read('connection',{url:'',key:''}), data=read('local',blank()), tab='calendar', sview='week', weekStart=null, pending=false, handler, removeHandler, remoteReady=false;
 let startPage=read('startPage','cover'), weekStartDay=Number(read('weekStartDay',1))===0?0:1, manageOpen=true;
+let theme=read('theme','glass')==='paper'?'paper':'glass';
+function themeColor(){
+ const l=document.getElementById('themeColorLight'), d=document.getElementById('themeColorDark');
+ if(l)l.content=theme==='paper'?'#FCFAF7':'#cdeee9';
+ if(d)d.content=theme==='paper'?'#FFFFFF':'#132f38';
+}
+function syncTheme(){document.querySelectorAll('[data-theme-opt]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeOpt===theme)))}
+function applyTheme(t,keep){theme=t==='paper'?'paper':'glass';document.documentElement.dataset.theme=theme;if(!keep)write('theme',theme);themeColor();syncTheme()}
 const pad=n=>String(n).padStart(2,'0'), iso=d=>[d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-'), dateOf=s=>new Date(s+'T12:00:00');
 const normDate=v=>{const s=String(v??'').trim();
  if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;
@@ -496,6 +800,7 @@ function render(){
  $('seg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.view===sview));
  $('weekBody').hidden=sview!=='week';$('dayBody').hidden=sview!=='day';$('todoBody').hidden=sview!=='todos';
  $('startSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.start===startPage));
+ syncTheme();
  $('lastSync').textContent=lastSyncLabel();
  $('saveStatus').textContent=config.url?'구글 시트 「우리 달력 DB」':'기기 저장';
  $('apiRow').hidden=!!config.url;
@@ -556,6 +861,7 @@ const openApi=()=>modal('연결 설정','<p class="muted">'+(config.url?'공유 
 $('calTab').onclick=()=>{tab='calendar';render()};$('schedTab').onclick=()=>{tab='schedule';render()};$('setTab').onclick=()=>{tab='settings';render()};
 $('startSeg').onclick=e=>{const b=e.target.closest('[data-start]');if(!b)return;startPage=b.dataset.start;write('startPage',startPage);render();
  notice(startPage==='cover'?'다음부터는 표지부터 시작할게요':'다음부터는 '+(startPage==='schedule'?'일정':'달력')+'으로 바로 열려요')};
+$('themeOpts').onclick=e=>{const b=e.target.closest('[data-theme-opt]');if(!b)return;const t=b.dataset.themeOpt;if(t===theme)return;applyTheme(t);notice(t==='paper'?'종이 다이어리 테마로 바꿨어요.':'물빛 유리 테마로 바꿨어요.')};
 $('refreshBtn').onclick=()=>{if(!config.url){notice('기기 저장 모드예요. 서버 연결을 하면 새로고침할 수 있어요.');return}notice('새로 불러오는 중…');refresh()};
 $('editMeta').onclick=()=>$('note').click();
 $('copyLink').onclick=async()=>{if(!config.url){notice('먼저 서버 연결(API)을 설정해 주세요.');return}
@@ -576,5 +882,6 @@ if(incConnect){config=incConnect;write('connection',config);remoteReady=false;
 const bootPage=startPage==='cover'?(incConnect?'calendar':'cover'):startPage;
 if(bootPage!=='cover')enterApp(bootPage);
 if(incConnect)setTimeout(()=>notice('새 기기 연결을 받았어요. 달력을 불러오는 중…'),400);
+applyTheme(theme,true);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('app').hidden)refresh()});
 </script></body></html>

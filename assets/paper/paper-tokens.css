@@ -1,0 +1,25 @@
+/* 선택자 예시: 기존 앱의 테마 구조에 맞춰 변경. 전역 스타일 변경 없음. */
+[data-theme="paper"] {
+  --paper-bg-white: #FFFFFF;
+  --paper-bg-ivory: #FCFAF7;
+  --paper-bg-beige: #F5F0E9;
+  --paper-bg-pink: #FDF4F4;
+  --paper-card: #FFFFFF;
+  --paper-line: #E8E3DF;
+  --paper-ink: #252321;
+  --paper-muted: #6E6864;
+  --paper-accent: #C58F90;
+  --paper-accent-ink: #8F5359;
+  --paper-selected: #F8E9E9;
+  --paper-date-ring: #B97D80;
+  --paper-checkbox: #B97D80;
+  --paper-us-bg: #F7E5E7;
+  --paper-us-ink: #8E4C58;
+  --paper-gyu-bg: #EAF0E4;
+  --paper-gyu-ink: #4F6449;
+  --paper-woo-bg: #E7EDF5;
+  --paper-woo-ink: #475F80;
+  --paper-font-heading: "Nanum Pen Script", cursive;
+  --paper-font-body: "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+  --paper-texture: url("./paper-texture.webp");
+}

@@ -1,0 +1,21 @@
+{
+  "bg-white": "#FFFFFF",
+  "bg-ivory": "#FCFAF7",
+  "bg-beige": "#F5F0E9",
+  "bg-pink": "#FDF4F4",
+  "card": "#FFFFFF",
+  "line": "#E8E3DF",
+  "ink": "#252321",
+  "muted": "#6E6864",
+  "accent": "#C58F90",
+  "accent-ink": "#8F5359",
+  "selected": "#F8E9E9",
+  "date-ring": "#B97D80",
+  "checkbox": "#B97D80",
+  "us-bg": "#F7E5E7",
+  "us-ink": "#8E4C58",
+  "gyu-bg": "#EAF0E4",
+  "gyu-ink": "#4F6449",
+  "woo-bg": "#E7EDF5",
+  "woo-ink": "#475F80"
+}
