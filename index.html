@@ -212,32 +212,40 @@ main{
 
 /* ---------- schedule tab ---------- */
 #schedule{flex:1 1 auto;min-height:0;display:flex;margin-top:6px}
-#schedule>.panel{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;margin:0;background:linear-gradient(148deg,rgba(255,255,255,.54) 0%,rgba(233,251,255,.34) 50%,rgba(206,243,252,.40) 100%);border-color:rgba(255,255,255,.82);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -14px 28px rgba(255,255,255,.22),0 16px 36px rgba(19,105,133,.10)}
-.sched-head{flex:0 0 auto;display:flex;flex-direction:column;gap:9px;padding:2px 2px 0}
-.sched-head h2{font-size:20px;font-weight:750;letter-spacing:-.045em;color:var(--ink);padding-left:5px}
-.seg{display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:linear-gradient(160deg,rgba(255,255,255,.66),rgba(255,255,255,.34));border:1px solid rgba(255,255,255,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
-.seg button{position:relative;flex:1;min-height:38px;border-radius:999px;font-size:14px;font-weight:650;color:var(--ink);opacity:.72}
+#schedule>.panel{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;margin:0;padding:11px 10px 12px;background:linear-gradient(148deg,rgba(255,255,255,.40) 0%,rgba(226,248,253,.30) 50%,rgba(198,240,250,.36) 100%);border-color:rgba(255,255,255,.82);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -14px 28px rgba(255,255,255,.22),0 16px 36px rgba(19,105,133,.10)}
+.sched-head{flex:0 0 auto;display:flex;flex-direction:column;gap:10px;padding:1px 2px 0}
+.sched-head h2{position:relative;font-size:22px;font-weight:750;letter-spacing:-.045em;color:var(--ink);padding:0 5px 10px}
+.sched-head h2::after{content:'';position:absolute;left:7px;bottom:3px;width:26px;height:3px;border-radius:3px;background:linear-gradient(90deg,#6fdcd2,#1a9aa2);box-shadow:0 1px 3px rgba(20,150,155,.32)}
+.seg{display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(255,255,255,.30));border:1px solid rgba(255,255,255,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.92),0 3px 10px rgba(19,105,133,.05)}
+.seg button{position:relative;flex:1;min-height:44px;border-radius:999px;font-size:15px;font-weight:650;color:var(--ink);opacity:.7}
 .seg button+button::before{content:'';position:absolute;left:-2px;top:50%;transform:translateY(-50%);width:1px;height:15px;background:var(--divider)}
-.seg button.on{opacity:1;color:#fff;background:linear-gradient(178deg,#a3ece6 0%,#55c6c2 20%,#22a3a8 60%,#149aa2 82%,#4bc1c0 100%);box-shadow:inset 0 2px 4px rgba(255,255,255,.68),inset 0 -7px 13px rgba(6,92,99,.26),0 6px 14px rgba(22,150,152,.26)}
+.seg button.on{opacity:1;color:#fff;background:linear-gradient(178deg,#a6efe8 0%,#57c8c3 20%,#22a3a8 60%,#149aa2 82%,#4bc1c0 100%);box-shadow:inset 0 2px 4px rgba(255,255,255,.72),inset 0 -8px 14px rgba(6,92,99,.28),0 7px 16px rgba(22,150,152,.30)}
 .seg button.on::before,.seg button.on+button::before{content:none}
-.sched-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;margin-top:8px}
-.weekstrip{flex:0 0 auto;display:flex;align-items:center;gap:1px;padding:2px 0 4px}
+.sched-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;margin-top:10px}
+.weekstrip{flex:0 0 auto;display:flex;align-items:center;gap:1px;padding:0 0 2px}
 .wnav{flex:0 0 auto;width:24px;min-height:44px;font-size:16px;line-height:1;color:rgba(18,72,96,.45)}
-.wdays{flex:1;min-width:0;display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:4px;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(255,255,255,.36));border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.wdays{flex:1;min-width:0;display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:5px;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.74),rgba(236,253,255,.50));border:1px solid rgba(255,255,255,.86);box-shadow:inset 0 1px 0 rgba(255,255,255,.96),inset 0 -10px 20px rgba(255,255,255,.22),0 6px 16px rgba(19,105,133,.08)}
 .wday+.wday::before{content:'';position:absolute;left:-1px;top:50%;transform:translateY(-50%);width:1px;height:20px;background:var(--divider);opacity:.7}
 .wday.on+.wday::before,.wday.on::before{content:none}
-.wday{position:relative;display:grid;justify-items:center;align-content:center;gap:1px;min-height:54px;border-radius:15px;color:var(--ink)}
+.wday{position:relative;display:grid;justify-items:center;align-content:center;gap:1px;min-height:58px;border-radius:16px;color:var(--ink)}
 .wday i{font-style:normal;font-size:10.5px;font-weight:600;opacity:.6}
 .wday b{font-size:16.5px;font-weight:650;letter-spacing:-.03em}
 .wday.today b{color:#0e8c93}
-.wday.on{color:#fff;background:linear-gradient(178deg,#a3ece6,#2fb1b0 60%,#149aa2);box-shadow:inset 0 2px 3px rgba(255,255,255,.6),0 6px 14px rgba(22,150,152,.28)}
+.wday.on{color:#fff;background:linear-gradient(178deg,#a8efe8 0%,#4cc4c1 44%,#1d9fa6 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.42),inset 0 2px 4px rgba(255,255,255,.72),inset 0 -8px 14px rgba(6,99,106,.30),0 8px 18px rgba(22,150,152,.34)}
 .wday.on i{opacity:.92}
 .wday.on b{color:#fff}
 .dayhead{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:2px;min-height:38px}
 .dayhead strong{min-width:132px;text-align:center;font-size:15.5px;font-weight:700;color:var(--ink)}
-.list{flex:1 1 auto;min-height:0;overflow-y:auto;padding:0 4px 74px}
-.daygroup+.daygroup{margin-top:4px}
-.dghead{padding:9px 4px 3px;font-size:11.5px;font-weight:650;color:var(--soft);letter-spacing:-.01em}
+.list{flex:1 1 auto;min-height:0;overflow-y:auto;padding:2px 4px 80px}
+.daygroup{
+  background:linear-gradient(156deg,rgba(255,255,255,.78) 0%,rgba(242,254,255,.58) 58%,rgba(228,251,253,.50) 100%);
+  border:1px solid rgba(255,255,255,.95);border-radius:18px;padding:1px 10px 8px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.42),inset 0 1px 0 #fff,inset 0 -9px 18px rgba(255,255,255,.26),0 7px 18px rgba(19,105,133,.11);
+}
+.daygroup+.daygroup{margin-top:9px}
+.dghead{padding:9px 2px 4px;font-size:11.5px;font-weight:700;color:var(--soft);letter-spacing:-.01em}
+.daygroup .row{padding:9px 2px}
+.daygroup .row b{font-size:13px}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
 .row{display:flex;align-items:center;gap:10px;width:100%;padding:12px 4px;text-align:left}
 .list .row{padding:10px 4px;border-top:1px solid var(--divider)}
@@ -245,6 +253,38 @@ main{
 #todoBody .bar h2{font-size:15.5px;font-weight:700;padding:6px 4px 2px;color:var(--ink)}
 #todoBody .bar h2 small{font-size:11.5px;font-weight:650;color:var(--soft);padding-left:6px}
 .list>.empty{display:grid;place-items:center;min-height:220px;padding:0}
+/* day view: 7-day strip card + selected-day card */
+.daystrip{padding:0 0 2px}
+.daycard{
+  flex:0 1 auto;min-height:0;display:flex;flex-direction:column;margin-top:9px;
+  border-radius:22px;overflow:hidden;
+  background:linear-gradient(156deg,rgba(255,255,255,.78) 0%,rgba(242,254,255,.58) 58%,rgba(228,251,253,.50) 100%);
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.42),inset 0 1px 0 #fff,inset 0 -12px 24px rgba(255,255,255,.26),0 10px 24px rgba(19,105,133,.12);
+}
+.daycard-head{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:13px 13px 9px}
+.daycard-head .vbar{flex:0 0 auto;width:4px;height:17px;border-radius:3px;background:linear-gradient(180deg,#8ae4da,#1a9aa2);box-shadow:0 1px 4px rgba(20,150,155,.35)}
+.daycard-head b{min-width:0;font-size:16px;font-weight:750;letter-spacing:-.035em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.daycount{flex:0 0 auto;margin-left:auto;display:inline-flex;align-items:center;min-height:23px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:-.01em;color:#0d7f86;background:linear-gradient(160deg,rgba(255,255,255,.86),rgba(236,252,252,.60));border:1px solid rgba(255,255,255,.92);box-shadow:inset 0 1px 0 rgba(255,255,255,.96),0 2px 6px rgba(19,105,133,.06)}
+.daycard .list{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;overflow-y:auto;padding:0 11px 10px}
+.daycard .list .row{border-top:1px solid var(--divider);padding:10px 2px}
+.daycard .list .row:first-child{border-top:0}
+.daycard .empty{flex:1;display:grid;place-items:center;min-height:84px;padding:10px 0 26px;font-size:13.5px}
+/* todo sections */
+#todos{padding:4px 2px 80px}
+.todogroup{
+  background:linear-gradient(156deg,rgba(255,255,255,.78) 0%,rgba(242,254,255,.58) 58%,rgba(228,251,253,.50) 100%);
+  border:1px solid rgba(255,255,255,.95);border-radius:20px;padding:2px 12px 8px;margin-bottom:10px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.42),inset 0 1px 0 #fff,inset 0 -9px 18px rgba(255,255,255,.26),0 7px 18px rgba(19,105,133,.11);
+}
+.todogroup:last-child{margin-bottom:0}
+.tghead{display:flex;align-items:center;gap:7px;padding:10px 2px 5px}
+.tghead b{font-size:13.5px;font-weight:750;letter-spacing:-.02em;color:var(--ink)}
+.tghead small{display:inline-flex;align-items:center;min-height:19px;padding:0 7px;border-radius:999px;font-size:10.5px;font-weight:700;color:#0d7f86;background:linear-gradient(160deg,rgba(255,255,255,.86),rgba(236,252,252,.60));border:1px solid rgba(255,255,255,.92)}
+.todogroup.donegrp .tghead b{color:var(--soft)}
+#todos .todogroup .row{padding:9px 2px}
+#todos .tghead+.row{border-top:0}
+.todogroup .empty{padding:12px 2px 16px;font-size:13px}
 .list>.row:first-child,.daygroup .row:first-of-type{border-top:0}
 .list .row b{font-weight:700;padding-right:11px;border-right:1px solid var(--divider);white-space:nowrap;font-size:13.5px}
 .list .row::before{
@@ -258,9 +298,10 @@ main{
 
 /* ---------- settings page ---------- */
 #settingsPage{flex:1 1 auto;min-height:0;display:flex;margin-top:8px}
-#settingsPage>.panel{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:7px;overflow-y:auto;margin:0;padding:10px 9px 16px;background:linear-gradient(148deg,rgba(255,255,255,.54) 0%,rgba(233,251,255,.34) 50%,rgba(206,243,252,.40) 100%);border-color:rgba(255,255,255,.82);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -14px 28px rgba(255,255,255,.22),0 16px 36px rgba(19,105,133,.10)}
-.page-title{flex:0 0 auto;font-size:20px;font-weight:750;letter-spacing:-.045em;color:var(--ink);padding:0 6px 2px}
-.set-card{flex:0 0 auto;border-radius:22px;padding:3px 9px;background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(255,255,255,.34));border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+#settingsPage>.panel{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:9px;overflow-y:auto;margin:0;padding:12px 10px 18px;background:linear-gradient(148deg,rgba(255,255,255,.40) 0%,rgba(226,248,253,.30) 50%,rgba(198,240,250,.36) 100%);border-color:rgba(255,255,255,.82);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -14px 28px rgba(255,255,255,.22),0 16px 36px rgba(19,105,133,.10)}
+.page-title{position:relative;flex:0 0 auto;font-size:22px;font-weight:750;letter-spacing:-.045em;color:var(--ink);padding:0 6px 11px}
+.page-title::after{content:'';position:absolute;left:8px;bottom:3px;width:26px;height:3px;border-radius:3px;background:linear-gradient(90deg,#6fdcd2,#1a9aa2);box-shadow:0 1px 3px rgba(20,150,155,.32)}
+.set-card{flex:0 0 auto;border-radius:20px;padding:2px 10px;background:linear-gradient(156deg,rgba(255,255,255,.80) 0%,rgba(243,254,255,.58) 60%,rgba(230,251,253,.50) 100%);border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),inset 0 1px 0 #fff,inset 0 -8px 16px rgba(255,255,255,.22),0 7px 18px rgba(19,105,133,.09)}
 .set-head,.set-row{display:flex;align-items:center;gap:9px;width:100%;min-height:44px;padding:3px 2px;text-align:left;color:var(--ink)}
 .set-head+.set-row,.set-row+.set-row,.set-row+.set-head,.set-head+.set-head{border-top:1px solid var(--divider)}
 .tile{flex:0 0 auto;display:grid;place-items:center;width:36px;height:36px;border-radius:12px;color:#0d7f86;background:linear-gradient(160deg,rgba(219,251,248,.96),rgba(151,226,223,.82));box-shadow:inset 0 1px 0 rgba(255,255,255,.92),0 3px 8px rgba(20,150,155,.16)}
@@ -283,16 +324,16 @@ main{
 
 /* ---------- floating add button ---------- */
 .fab{
-  position:fixed;z-index:5;right:16px;bottom:calc(var(--nav-h) + var(--nav-bottom) + 14px);
-  width:58px;height:58px;border-radius:50%;display:grid;justify-items:center;align-content:center;gap:1px;
-  color:#fff;line-height:1;
-  background:linear-gradient(158deg,rgba(168,244,238,.95),rgba(56,190,188,.94) 48%,rgba(18,146,154,.96));
-  border:1px solid rgba(255,255,255,.62);
-  box-shadow:inset 0 1px 2px rgba(255,255,255,.85),inset 0 -6px 12px rgba(6,92,99,.26),0 10px 22px rgba(20,150,155,.34);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  position:fixed;z-index:5;right:16px;bottom:calc(var(--nav-h) + var(--nav-bottom) + 12px);
+  width:auto;height:48px;padding:0 20px 0 17px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;
+  color:#0c7a82;line-height:1;
+  background:linear-gradient(158deg,rgba(255,255,255,.90),rgba(232,253,253,.64));
+  border:1.2px solid rgba(26,154,162,.42);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.98),inset 0 -8px 16px rgba(214,250,250,.5),0 10px 22px rgba(19,105,133,.18);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
 }
-.fab span{font-size:17px;font-weight:600;opacity:.95}
-.fab b{font-size:10.5px;font-weight:700;letter-spacing:-.02em}
+.fab span{font-size:18px;font-weight:600;opacity:.92}
+.fab b{font-size:14px;font-weight:700;letter-spacing:-.02em}
 @media(min-width:520px){.fab{right:calc(50vw - 244px)}}
 
 /* ---------- tasks ---------- */
@@ -407,6 +448,12 @@ label input[type=checkbox]{display:inline;width:auto;margin:0}
   #schedule>.panel{background:linear-gradient(148deg,rgba(46,88,96,.6),rgba(30,66,80,.5))}
   #settingsPage>.panel{background:linear-gradient(148deg,rgba(46,88,96,.6),rgba(30,66,80,.5))}
   .set-card{background:linear-gradient(160deg,rgba(58,104,112,.5),rgba(30,74,86,.42));border-color:rgba(150,215,220,.26)}
+  .daygroup,.daycard,.todogroup{background:linear-gradient(156deg,rgba(58,104,112,.55),rgba(30,74,86,.45));border-color:rgba(150,215,220,.28);box-shadow:inset 0 1px 0 rgba(210,255,255,.16)}
+  .daycard-head b,.tghead b{color:#e8fdfa}
+  .daycount,.tghead small{color:#c8f7f2;background:linear-gradient(160deg,rgba(96,168,172,.55),rgba(48,120,134,.5));border-color:rgba(150,215,220,.3);box-shadow:none}
+  .daycard .list .row{border-color:rgba(180,235,240,.22)}
+  .todogroup.donegrp .tghead b{color:#a9c9cb}
+  .fab{color:#e8fffb;background:linear-gradient(158deg,rgba(86,160,166,.94),rgba(30,96,108,.94));border-color:rgba(170,235,235,.42);box-shadow:inset 0 1px 2px rgba(220,255,255,.3),0 10px 22px rgba(4,26,32,.4)}
   .tile{background:linear-gradient(160deg,rgba(96,168,172,.55),rgba(48,120,134,.5));color:#b8f4ee}
   .set-row i,.chev{color:rgba(200,240,240,.45)}
   .seg,.wdays{background:linear-gradient(160deg,rgba(58,104,112,.55),rgba(30,74,86,.45));border-color:rgba(150,215,220,.28)}
@@ -654,6 +701,8 @@ html[data-theme="paper"] .agenda-empty{font-size:12px;color:var(--paper-muted)}
 html[data-theme="paper"] #schedule{margin-top:4px}
 html[data-theme="paper"] .sched-head{gap:7px;padding:2px 4px 0}
 html[data-theme="paper"] .sched-head h2{font-family:var(--paper-font-heading);font-size:26px;font-weight:400;letter-spacing:.01em;line-height:1.2;padding-left:0}
+html[data-theme="paper"] .sched-head h2::after{content:none}
+html[data-theme="paper"] .page-title::after{content:none}
 html[data-theme="paper"] .seg{background:none;border:0;border-bottom:1px solid var(--paper-line);border-radius:0;box-shadow:none;padding:0;gap:0}
 html[data-theme="paper"] .seg button{min-height:40px;border-radius:0;font-size:13.5px;font-weight:500;color:#A29891;opacity:1}
 html[data-theme="paper"] .seg button+button::before{left:0;height:11px;background:var(--paper-line);opacity:.85}
@@ -676,6 +725,17 @@ html[data-theme="paper"] .wday.on b{background:var(--paper-selected);color:var(-
 html[data-theme="paper"] .wday.on i{color:var(--paper-accent-ink);opacity:1}
 html[data-theme="paper"] .wnav{font-size:18px;color:#B5A7A0}
 html[data-theme="paper"] .dayhead strong{min-width:auto;font-family:var(--paper-font-heading);font-size:22px;font-weight:400;letter-spacing:.01em;color:var(--paper-ink)}
+html[data-theme="paper"] .daygroup{background:none;border:0;border-radius:0;padding:0;box-shadow:none;margin-bottom:2px}
+html[data-theme="paper"] .daygroup+.daygroup{margin-top:2px}
+html[data-theme="paper"] .daygroup .row{padding:10px 10px 10px 11px}
+html[data-theme="paper"] .daycard{margin-top:6px;background:#FFFFFF;border:1px solid var(--paper-line);border-radius:16px;box-shadow:0 1px 0 rgba(37,35,33,.02)}
+html[data-theme="paper"] .daycard .vbar{background:var(--paper-date-ring);box-shadow:none}
+html[data-theme="paper"] .daycard-head{padding:12px 13px 6px}
+html[data-theme="paper"] .daycard-head b{font-family:var(--paper-font-heading);font-size:21px;font-weight:400;letter-spacing:.02em;line-height:1.35;color:var(--paper-ink)}
+html[data-theme="paper"] .daycount{color:var(--paper-accent-ink);background:var(--paper-bg-pink);border:1px solid #EBD6D6;box-shadow:none;font-weight:600}
+html[data-theme="paper"] .daycard .list{padding:0 10px 8px}
+html[data-theme="paper"] .daycard .list .row{border-top:0;border-bottom:1px solid var(--paper-line)}
+html[data-theme="paper"] .daycard .empty{color:var(--paper-muted)}
 html[data-theme="paper"] .list{padding:2px 2px 74px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12px,#000 100%);mask-image:linear-gradient(180deg,transparent 0,#000 12px,#000 100%)}
 html[data-theme="paper"] .dghead{padding:13px 2px 4px;font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--paper-muted)}
 html[data-theme="paper"] .list .row{
@@ -699,6 +759,13 @@ html[data-theme="paper"] #todoBody .bar h2 small{font-family:var(--paper-font-bo
 
 /* --- paper checks / tasks --- */
 html[data-theme="paper"] #todos .row{background:none;border:0;border-bottom:1px solid var(--paper-line);border-radius:0;margin:0;padding:11px 2px}
+html[data-theme="paper"] .todogroup{background:#FFFFFF;border:1px solid var(--paper-line);border-radius:14px;padding:2px 12px 4px;margin-bottom:8px;box-shadow:none}
+html[data-theme="paper"] .tghead{padding:10px 2px 3px}
+html[data-theme="paper"] .tghead b{font-family:var(--paper-font-heading);font-size:19px;font-weight:400;letter-spacing:.01em;color:var(--paper-ink)}
+html[data-theme="paper"] .tghead small{padding:0;min-height:0;font-size:11.5px;font-weight:500;color:var(--paper-muted);background:none;border:0;border-radius:0}
+html[data-theme="paper"] .todogroup.donegrp .tghead b{color:var(--paper-muted)}
+html[data-theme="paper"] .todogroup .row{border-top:0;border-bottom:1px solid var(--paper-line)}
+html[data-theme="paper"] .todogroup .row:last-child{border-bottom:0}
 html[data-theme="paper"] #todos .row::before{content:none}
 html[data-theme="paper"] #todos .row:last-child{border-bottom:0}
 html[data-theme="paper"] #todos .row input{
@@ -798,7 +865,7 @@ html[data-theme="paper"] .danger{color:#B4575C}
 <section class="cover" id="cover"><div class="cover-scene"><div class="art"></div><div class="cover-title"><h1>뀨유</h1><img class="paper-logo cover-logo" src="assets/paper/logo-kyuyu.svg" alt="뀨유"><img class="paper-brush cover-brush" src="assets/paper/brush-pink.svg" alt=""><div class="brand">GyuWoo</div></div><button class="primary" id="enter">시작하기</button></div></section>
 <main hidden id="app"><header class="hero"><div class="art"></div><h1>뀨유</h1><img class="paper-logo hero-logo" src="assets/paper/logo-kyuyu.svg" alt="뀨유"><img class="paper-brush hero-brush" src="assets/paper/brush-pink.svg" alt=""><button class="dday" id="ddayChip" type="button" aria-label="사귄 날 설정"></button></header>
 <section id="calendar"><div class="panel glass"><div class="monthbar"><div class="monthswitch"><button id="prev" aria-label="이전 달">‹</button><h2 id="month"></h2><button id="next" aria-label="다음 달">›</button></div><div class="legend" id="legend"></div></div><div class="grid" id="grid"></div><div class="agenda-block glass" id="agendaBlock"><div class="agenda-head"><i id="agendaWd"></i><span class="num" id="agendaNum"></span><b id="agendaTitle"></b><small id="agendaCount"></small></div><div class="agenda-body"><div class="agenda-list" id="agendaList"></div></div><button type="button" class="agenda-add" id="agendaAdd" aria-label="이 날에 일정 추가"><span aria-hidden="true">＋</span><i>일정</i></button></div></div></section>
-<section hidden id="schedule"><div class="panel glass"><div class="sched-head"><h2>일정</h2><div class="seg" id="seg"><button data-view="week">주간</button><button data-view="day">일간</button><button data-view="todos">할 일</button></div></div><div class="sched-body" id="weekBody"><div class="weekstrip"><button class="wnav" id="wPrev" aria-label="이전 주">‹</button><div class="wdays" id="wdays"></div><button class="wnav" id="wNext" aria-label="다음 주">›</button></div><div class="list" id="weekList"></div></div><div class="sched-body" id="dayBody" hidden><div class="dayhead"><button class="wnav" id="dPrev" aria-label="이전 날">‹</button><strong id="dayLabel"></strong><button class="wnav" id="dNext" aria-label="다음 날">›</button></div><div class="list" id="dayList"></div></div><div class="sched-body" id="todoBody" hidden><div class="bar"><h2 id="todoTitle">함께 할 일</h2></div><div class="list" id="todos"></div></div></div></section>
+<section hidden id="schedule"><div class="panel glass"><div class="sched-head"><h2>일정</h2><div class="seg" id="seg"><button data-view="week">주간</button><button data-view="day">일간</button><button data-view="todos">할 일</button></div></div><div class="sched-body" id="weekBody"><div class="weekstrip"><button class="wnav" id="wPrev" aria-label="이전 주">‹</button><div class="wdays" id="wdays"></div><button class="wnav" id="wNext" aria-label="다음 주">›</button></div><div class="list" id="weekList"></div></div><div class="sched-body" id="dayBody" hidden><div class="weekstrip daystrip"><button class="wnav" id="dPrev" aria-label="이전 주">‹</button><div class="wdays" id="dayWdays"></div><button class="wnav" id="dNext" aria-label="다음 주">›</button></div><div class="daycard"><div class="daycard-head"><i class="vbar" aria-hidden="true"></i><b id="dayLabel"></b><span class="daycount" id="dayCount">0개</span></div><div class="list" id="dayList"></div></div></div><div class="sched-body" id="todoBody" hidden><div class="bar"><h2 id="todoTitle">함께 할 일</h2></div><div class="list" id="todos"></div></div></div></section>
 <section hidden id="settingsPage"><div class="panel glass"><h2 class="page-title">설정</h2>
 <div class="set-card theme-card"><div class="theme-head"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="9.2" cy="9.6" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.8" cy="9.6" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="14.6" r="1.1" fill="currentColor" stroke="none"/></svg></div><b>테마</b><small>홈 화면 분위기</small></div>
 <div class="theme-opts" id="themeOpts"><button class="theme-opt" data-theme-opt="glass" aria-pressed="true"><i class="sw sw-glass"></i><b>물빛 유리</b></button><button class="theme-opt" data-theme-opt="paper" aria-pressed="false"><i class="sw sw-paper"></i><b>종이 다이어리</b></button></div></div>
@@ -858,21 +925,26 @@ const addDays=(k,n)=>{const d=dateOf(k);d.setDate(d.getDate()+n);return iso(d)};
 const startOfWeek=k=>{const d=dateOf(k);d.setDate(d.getDate()-((d.getDay()-weekStartDay+7)%7));return iso(d)};
 const wdNames=()=>{const a='일월화수목금토';return Array.from({length:7},(_,i)=>a[(weekStartDay+i)%7])};
 const dayLabelOf=k=>dateOf(k).toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'short'});
+const dayTitleOf=k=>{const d=dateOf(k);return (d.getMonth()+1)+'월 '+d.getDate()+'일 '+'일월화수목금토'.charAt(d.getDay())+'요일'};
 const eventRow=e=>'<button class="row" data-edit="'+esc(e.id)+'"><b>'+esc(e.time||'종일')+'</b><span class="grow">'+esc(e.title)+'</span><small>'+dot(e.owner)+owner(e.owner)+'</small></button>';
 const cellEv=e=>'<span class="ev">'+dot(e.owner)+esc(e.title)+'</span>';
 function renderWeek(today){
  const start=weekStart||startOfWeek(selected), wd=wdNames();
- $('wdays').innerHTML=Array.from({length:7},(_,i)=>{const k=addDays(start,i),d=dateOf(k);
+ const stripHtml=from=>Array.from({length:7},(_,i)=>{const k=addDays(from,i),d=dateOf(k);
   return '<button class="wday'+(k===selected?' on':'')+(k===today?' today':'')+'" data-day="'+k+'" aria-pressed="'+(k===selected)+'"><i>'+wd[i]+'</i><b>'+d.getDate()+'</b></button>'}).join('');
+ $('wdays').innerHTML=stripHtml(start);
+ // the day view always shows the week that holds the selected day
+ if($('dayWdays'))$('dayWdays').innerHTML=stripHtml(startOfWeek(selected));
  let groups='';
  for(let i=0;i<7;i++){const k=addDays(start,i),ev=data.events.filter(e=>e.date===k).sort(byTime);if(!ev.length)continue;
   groups+='<div class="daygroup"><div class="dghead">'+dayLabelOf(k)+'</div>'+ev.map(eventRow).join('')+'</div>'}
  $('weekList').innerHTML=groups||'<p class="empty">이번 주 일정이 없어요.</p>';
 }
 function renderDay(){
- $('dayLabel').textContent=dayLabelOf(selected);
+ $('dayLabel').textContent=dayTitleOf(selected);
  const ev=data.events.filter(e=>e.date===selected).sort(byTime);
- $('dayList').innerHTML=ev.length?ev.map(eventRow).join(''):'<p class="empty">이 날은 일정이 없어요.</p>';
+ $('dayCount').textContent=ev.length+'개';
+ $('dayList').innerHTML=ev.length?ev.map(eventRow).join(''):'<p class="empty">이날 일정이 없어요.</p>';
 }
 function renderAgenda(){
  const d=dateOf(selected), ev=data.events.filter(e=>e.date===selected).sort(byTime);
@@ -884,9 +956,11 @@ function renderAgenda(){
  const al=$('agendaList');al.classList.toggle('scrollable',al.scrollHeight>al.clientHeight+1);
 }
 function renderTodos(){
- const left=data.todos.filter(t=>!t.done).length;
- $('todoTitle').innerHTML='함께 할 일<small>'+left+'/'+data.todos.length+'</small>';
- $('todos').innerHTML=data.todos.map(t=>'<div class="row"><input type="checkbox" aria-label="'+esc(t.title)+' 완료" data-toggle="'+esc(t.id)+'" '+(t.done?'checked':'')+'><span class="grow '+(t.done?'done':'')+'">'+esc(t.title)+'</span><small>'+dot(t.owner)+owner(t.owner)+'</small><button data-remove="'+esc(t.id)+'" aria-label="할 일 삭제">×</button></div>').join('')||'<p class="empty">함께 하고 싶은 일을 적어보세요.</p>';
+ const open=data.todos.filter(t=>!t.done), done=data.todos.filter(t=>t.done);
+ $('todoTitle').innerHTML='함께 할 일<small>'+open.length+'/'+data.todos.length+'</small>';
+ const row=t=>'<div class="row"><input type="checkbox" aria-label="'+esc(t.title)+' 완료" data-toggle="'+esc(t.id)+'" '+(t.done?'checked':'')+'><span class="grow '+(t.done?'done':'')+'">'+esc(t.title)+'</span><small>'+dot(t.owner)+owner(t.owner)+'</small><button data-remove="'+esc(t.id)+'" aria-label="할 일 삭제">×</button></div>';
+ const group=(cls,label,list,empty)=>'<section class="todogroup '+cls+'"><div class="tghead"><b>'+label+'</b><small>'+list.length+'</small></div>'+(list.map(row).join('')||(empty?'<p class="empty">'+empty+'</p>':''))+'</section>';
+ $('todos').innerHTML=group('opengrp','할 일',open,'아직 할 일이 없어요.')+(done.length?group('donegrp','완료',done,''):'');
 }
 function render(){
  const today=iso(new Date());
@@ -949,10 +1023,11 @@ function shift(n){cursor=new Date(cursor.getFullYear(),cursor.getMonth()+n,1);se
 $('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);
 $('seg').onclick=e=>{const b=e.target.closest('[data-view]');if(b){sview=b.dataset.view;render()}};
 $('wdays').onclick=e=>{const b=e.target.closest('[data-day]');if(b){selected=b.dataset.day;cursor=dateOf(selected);render()}};
+$('dayWdays').onclick=e=>{const b=e.target.closest('[data-day]');if(b){selected=b.dataset.day;cursor=dateOf(selected);render()}};
 $('wPrev').onclick=()=>{weekStart=addDays(weekStart||startOfWeek(selected),-7);render()};
 $('wNext').onclick=()=>{weekStart=addDays(weekStart||startOfWeek(selected),7);render()};
-$('dPrev').onclick=()=>{selected=addDays(selected,-1);cursor=dateOf(selected);weekStart=null;render()};
-$('dNext').onclick=()=>{selected=addDays(selected,1);cursor=dateOf(selected);weekStart=null;render()};
+$('dPrev').onclick=()=>{selected=addDays(selected,-7);cursor=dateOf(selected);weekStart=null;render()};
+$('dNext').onclick=()=>{selected=addDays(selected,7);cursor=dateOf(selected);weekStart=null;render()};
 $('weekList').onclick=openEdit;$('dayList').onclick=openEdit;$('agendaList').onclick=openEdit;
 $('agendaAdd').onclick=()=>eventForm();
 const daysSince=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');if(!m)return null;const a=Date.UTC(+m[1],+m[2]-1,+m[3]),n=new Date(),b=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());return Math.round((b-a)/86400000)+1};
