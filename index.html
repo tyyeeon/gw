@@ -88,8 +88,8 @@ main{
 
 /* ---------- header artwork ---------- */
 .hero{
-  position:relative;flex:0 0 auto;height:calc(var(--sat) + clamp(76px,11.4dvh,118px));margin:0 -10px;
-  display:flex;align-items:flex-end;padding:0 16px 3px;
+  position:relative;flex:0 0 auto;height:calc(var(--sat) + clamp(54px,8dvh,84px));margin:0 -10px;
+  display:flex;align-items:flex-end;padding:0 16px 0;
 }
 /* full-bleed artwork: starts above the header box so no edge shows under the
    status bar, and runs edge to edge so no vertical cut appears on the left. */
@@ -104,17 +104,17 @@ main{
 /* ---------- d-day pill ---------- */
 .banner{
   flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:0;
-  width:fit-content;max-width:96%;min-height:40px;margin:6px auto 0;padding:0 15px;
+  width:fit-content;max-width:96%;min-height:38px;margin:4px auto 0;padding:0 15px;
   border-radius:999px;
 }
 .banner strong{font-size:14.5px;font-weight:700;padding-right:12px;border-right:1px solid var(--divider);white-space:nowrap;letter-spacing:.01em}
-.banner button{flex:0 1 auto;min-height:40px;padding-left:12px;font-size:14.5px;color:var(--ink);max-width:58vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.banner button{flex:0 1 auto;min-height:38px;padding-left:12px;font-size:14.5px;color:var(--ink);max-width:58vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
 
 /* ---------- calendar card ---------- */
-#calendar{flex:1 1 auto;min-height:0;display:flex;margin-top:8px}
-.panel{padding:10px 8px 8px;border-radius:30px}
+#calendar{flex:1 1 auto;min-height:0;display:flex;margin-top:6px}
+.panel{padding:8px 8px 7px;border-radius:30px}
 #calendar>.panel{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;margin:0;background:linear-gradient(148deg,rgba(255,255,255,.54) 0%,rgba(233,251,255,.34) 50%,rgba(206,243,252,.40) 100%);border-color:rgba(255,255,255,.72);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),inset 0 -14px 28px rgba(255,255,255,.22),0 16px 36px rgba(19,105,133,.10)}
-.monthbar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;margin:0 2px 8px;padding:0 2px}
+.monthbar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:34px;margin:0 2px 6px;padding:0 2px}
 .monthswitch{display:flex;align-items:center;gap:1px;min-width:0}
 .monthswitch h2{font-size:clamp(21px,6.4vw,26px);font-weight:750;letter-spacing:-.05em;color:var(--ink);white-space:nowrap}
 .monthswitch button{min-width:22px;min-height:38px;padding:0 1px;font-size:17px;line-height:1;color:rgba(18,72,96,.5)}
@@ -158,12 +158,55 @@ main{
 }
 .day[aria-pressed=true] b{font-weight:700;color:#fff}
 .day[aria-pressed=true] .dot{box-shadow:0 0 0 1px rgba(255,255,255,.85)}
-.ev{display:block;width:100%;max-width:100%;font-size:10px;line-height:1.28;font-weight:560;letter-spacing:-.035em;color:inherit;opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev{display:block;flex:0 0 auto;width:100%;max-width:100%;font-size:10px;line-height:1.28;font-weight:560;letter-spacing:-.035em;color:inherit;opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .day .ev .dot{width:4.5px;height:4.5px;margin-right:2.5px;vertical-align:.5px;box-shadow:0 0 0 .5px rgba(255,255,255,.6)}
 .day small{position:absolute;right:5px;top:5px;font-size:8.5px;line-height:1;color:inherit;opacity:.6}
 
+/* ---------- selected day agenda (under the month grid) ---------- */
+.agenda-block{
+  position:relative;flex:0 0 auto;display:flex;flex-direction:column;min-height:0;
+  height:clamp(66px,10dvh,88px);margin-top:7px;padding:4px 8px 5px;border-radius:20px;overflow:hidden;
+}
+.agenda-head{flex:0 0 auto;display:flex;align-items:center;gap:5px;padding:0 56px 0 3px}
+.agenda-head i,.agenda-head .num{display:none;font-style:normal}
+.agenda-head b{font-size:11px;font-weight:700;letter-spacing:-.01em;line-height:15px;color:var(--ink);opacity:.9;white-space:nowrap}
+.agenda-head small{font-size:10px;font-weight:650;color:var(--soft);line-height:1}
+.agenda-add{
+  position:absolute;z-index:2;right:6px;top:3px;display:inline-flex;align-items:center;gap:2px;
+  min-height:24px;padding:0 9px;border-radius:999px;line-height:1;
+  font-size:10.5px;font-weight:700;letter-spacing:-.02em;color:#0d7f86;
+  background:linear-gradient(160deg,rgba(255,255,255,.72),rgba(238,253,252,.52));
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 2px 6px rgba(20,150,155,.10);
+}
+.agenda-add span{font-size:12px;line-height:1}
+.agenda-add i{font-style:normal}
+.agenda-body{flex:1 1 auto;min-height:0;display:flex;margin-top:2px}
+.agenda-list{
+  flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:2px;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-right:1px;
+}
+.agenda-list::-webkit-scrollbar{display:none}
+.agenda-list.scrollable{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 13px),rgba(0,0,0,0) 100%);mask-image:linear-gradient(180deg,#000 calc(100% - 13px),rgba(0,0,0,0) 100%)}
+.agenda-row{
+  flex:0 0 auto;display:flex;align-items:center;gap:7px;width:100%;min-height:23px;padding:2px 9px;
+  border-radius:10px;text-align:left;color:var(--ink);
+  background:linear-gradient(120deg,rgba(255,255,255,.60),rgba(255,255,255,.26));
+  border:1px solid rgba(255,255,255,.56);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75);
+}
+.agenda-row b{
+  flex:0 0 auto;font-size:10.5px;font-weight:750;letter-spacing:-.01em;font-variant-numeric:tabular-nums;
+  color:#0e8c93;padding-right:7px;border-right:1px solid var(--divider);
+}
+.agenda-row.whole b{color:var(--soft);font-weight:600}
+.agenda-row .grow{font-size:12.5px;font-weight:560;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agenda-row small{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:600;color:var(--soft)}
+.agenda-row small .dot{width:5px;height:5px;margin-right:0;box-shadow:0 0 0 1px rgba(255,255,255,.55)}
+.agenda-empty{display:grid;place-items:center;flex:1;min-height:0;font-size:12px;color:var(--soft)}
+
 /* ---------- schedule tab ---------- */
-#schedule{flex:1 1 auto;min-height:0;display:flex;margin-top:8px}
+#schedule{flex:1 1 auto;min-height:0;display:flex;margin-top:6px}
 #schedule>.panel{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;margin:0;background:linear-gradient(148deg,rgba(255,255,255,.54) 0%,rgba(233,251,255,.34) 50%,rgba(206,243,252,.40) 100%);border-color:rgba(255,255,255,.72);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),inset 0 -14px 28px rgba(255,255,255,.22),0 16px 36px rgba(19,105,133,.10)}
 .sched-head{flex:0 0 auto;display:flex;flex-direction:column;gap:9px;padding:2px 2px 0}
 .sched-head h2{font-size:20px;font-weight:750;letter-spacing:-.045em;color:var(--ink);padding-left:5px}
@@ -367,12 +410,17 @@ label input[type=checkbox]{display:inline;width:auto;margin:0}
   .wday.on b{color:#fff}
   .dayhead strong{color:#e8fdfa}
   .list .row b{border-color:rgba(180,235,240,.22)}
+  .agenda-block{background:linear-gradient(152deg,rgba(46,88,96,.60),rgba(28,60,72,.50))}
+  .agenda-row{background:linear-gradient(120deg,rgba(58,104,112,.52),rgba(34,72,84,.46));border-color:rgba(150,215,220,.24)}
+  .agenda-row b{color:#7fe6dc}
+  .agenda-row.whole b{color:#a9c9cb}
+  .agenda-add{color:#c8f7f2;background:linear-gradient(160deg,rgba(96,168,172,.55),rgba(48,120,134,.5));border-color:rgba(150,215,220,.3)}
   dialog #close{color:rgba(220,250,248,.6)}
 }
 
 /* ---------- tall phones ---------- */
 @media(min-height:900px){
-  .hero{height:calc(var(--sat) + clamp(96px,14dvh,146px))}
+  .hero{height:calc(var(--sat) + clamp(68px,9.4dvh,98px))}
 }
 
 /* ---------- small phones ---------- */
@@ -393,7 +441,7 @@ label input[type=checkbox]{display:inline;width:auto;margin:0}
 
 /* narrow phones: compact but keep two event lines readable */
 @media(max-width:480px){
-  .day{padding:6px 6px 5px}
+  .day{padding:5px 6px 4px}
   .day b{font-size:16px}
   .day .ev{font-size:9px;line-height:1.26;letter-spacing:-.055em}
   .day .ev .dot{width:3.5px;height:3.5px;margin-right:1.5px}
@@ -493,7 +541,7 @@ html[data-theme="paper"] #enter{
 
 /* --- header --- */
 html[data-theme="paper"] .hero{
-  height:calc(var(--sat) + clamp(58px,8.4dvh,76px));
+  height:calc(var(--sat) + clamp(44px,6.2dvh,58px));
   display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;
   padding:0 4px 0;margin:0 -10px;
 }
@@ -503,13 +551,13 @@ html[data-theme="paper"] .hero-logo{display:block;width:74px;height:auto;margin-
 html[data-theme="paper"] .hero-brush{display:block;width:58px;height:auto;margin:-6px 0 4px 14px}
 
 /* --- d-day pill --- */
-html[data-theme="paper"] .banner{margin-top:2px;min-height:38px;border-radius:999px;box-shadow:none;background:#FFFFFF}
+html[data-theme="paper"] .banner{margin-top:3px;min-height:36px;border-radius:999px;box-shadow:none;background:#FFFFFF}
 html[data-theme="paper"] .banner strong{color:var(--paper-accent-ink);font-weight:600}
 html[data-theme="paper"] .banner button{color:var(--paper-muted);font-weight:500}
 
 /* --- month --- */
-html[data-theme="paper"] #calendar{margin-top:4px}
-html[data-theme="paper"] .monthbar{min-height:50px;margin:0 0 2px;padding:0 4px}
+html[data-theme="paper"] #calendar{margin-top:2px}
+html[data-theme="paper"] .monthbar{min-height:46px;margin:0 0 2px;padding:0 4px}
 html[data-theme="paper"] .monthswitch{gap:5px;min-width:0}
 html[data-theme="paper"] .monthswitch h2{
   position:relative;flex:0 1 auto;min-width:0;
@@ -555,6 +603,48 @@ html[data-theme="paper"] .day .ev{
 }
 html[data-theme="paper"] .day .ev .dot{width:3.5px;height:3.5px;margin-right:2px;vertical-align:.4px;box-shadow:none}
 html[data-theme="paper"] .day small{position:static;align-self:center;margin-top:1px;font-size:8px;color:var(--paper-muted);opacity:.9;line-height:1.1}
+
+/* --- paper: selected day agenda (number + rule + rose bars) --- */
+html[data-theme="paper"] .agenda-block{
+  flex-direction:row;align-items:stretch;gap:0;height:clamp(62px,10dvh,88px);margin-top:5px;
+  padding:0;border-radius:0;overflow:visible;background:none;border:0;box-shadow:none;
+}
+html[data-theme="paper"] .agenda-head{
+  flex:0 0 auto;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;
+  width:56px;padding:0 0 0 1px;
+}
+html[data-theme="paper"] .agenda-head i{
+  display:block;font-family:var(--paper-font-heading);font-size:17.5px;line-height:1.1;letter-spacing:0;
+  color:var(--paper-muted);padding-top:1px;white-space:nowrap;
+}
+html[data-theme="paper"] .agenda-head .num{
+  display:block;font-family:var(--paper-font-body);font-size:35px;line-height:.96;font-weight:300;
+  letter-spacing:-.02em;color:var(--paper-ink);margin-top:2px;font-variant-numeric:tabular-nums;
+}
+html[data-theme="paper"] .agenda-head b,html[data-theme="paper"] .agenda-head small{display:none}
+html[data-theme="paper"] .agenda-add{
+  position:static;order:3;align-self:center;flex:0 0 auto;justify-content:center;margin-left:7px;
+  width:26px;min-height:26px;padding:0;border-radius:50%;font-size:14px;font-weight:400;
+  color:var(--paper-accent-ink);background:#FDF2F2;border:1px solid #EBD6D6;box-shadow:none;
+}
+html[data-theme="paper"] .agenda-add span{font-size:14px}
+html[data-theme="paper"] .agenda-add i{display:none}
+html[data-theme="paper"] .agenda-body{
+  flex:1 1 auto;min-width:0;min-height:0;margin-top:0;
+  border-left:1px solid var(--paper-line);padding:1px 0 0 12px;
+}
+html[data-theme="paper"] .agenda-list{gap:5px;padding-right:0}
+html[data-theme="paper"] .agenda-row{
+  min-height:26px;padding:4px 10px;border:0;border-radius:8px;background:var(--paper-us-bg);box-shadow:none;
+}
+html[data-theme="paper"] .agenda-row b{
+  font-size:11.5px;font-weight:500;color:var(--paper-accent-ink);border-right:0;padding-right:0;
+}
+html[data-theme="paper"] .agenda-row.whole b{color:var(--paper-muted)}
+html[data-theme="paper"] .agenda-row .grow{font-size:13px;font-weight:500;color:var(--paper-ink)}
+html[data-theme="paper"] .agenda-row small{font-size:10px;font-weight:500;color:var(--paper-muted)}
+html[data-theme="paper"] .agenda-row small .dot{box-shadow:none}
+html[data-theme="paper"] .agenda-empty{font-size:12px;color:var(--paper-muted)}
 
 /* --- schedule --- */
 html[data-theme="paper"] #schedule{margin-top:4px}
@@ -703,7 +793,7 @@ html[data-theme="paper"] .danger{color:#B4575C}
 </style></head><body>
 <section class="cover" id="cover"><div class="cover-scene"><div class="art"></div><div class="cover-title"><h1>뀨유</h1><img class="paper-logo cover-logo" src="assets/paper/logo-kyuyu.svg" alt="뀨유"><img class="paper-brush cover-brush" src="assets/paper/brush-pink.svg" alt=""><div class="brand">GyuWoo</div></div><button class="primary" id="enter">시작하기</button></div></section>
 <main hidden id="app"><header class="hero"><div class="art"></div><h1>뀨유</h1><img class="paper-logo hero-logo" src="assets/paper/logo-kyuyu.svg" alt="뀨유"><img class="paper-brush hero-brush" src="assets/paper/brush-pink.svg" alt=""></header><div class="banner glass"><strong id="count"></strong><button id="note"></button></div>
-<section id="calendar"><div class="panel glass"><div class="monthbar"><div class="monthswitch"><button id="prev" aria-label="이전 달">‹</button><h2 id="month"></h2><button id="next" aria-label="다음 달">›</button></div><div class="legend" id="legend"></div></div><div class="grid" id="grid"></div></div></section>
+<section id="calendar"><div class="panel glass"><div class="monthbar"><div class="monthswitch"><button id="prev" aria-label="이전 달">‹</button><h2 id="month"></h2><button id="next" aria-label="다음 달">›</button></div><div class="legend" id="legend"></div></div><div class="grid" id="grid"></div><div class="agenda-block glass" id="agendaBlock"><div class="agenda-head"><i id="agendaWd"></i><span class="num" id="agendaNum"></span><b id="agendaTitle"></b><small id="agendaCount"></small></div><div class="agenda-body"><div class="agenda-list" id="agendaList"></div></div><button type="button" class="agenda-add" id="agendaAdd" aria-label="이 날에 일정 추가"><span aria-hidden="true">＋</span><i>일정</i></button></div></div></section>
 <section hidden id="schedule"><div class="panel glass"><div class="sched-head"><h2>일정</h2><div class="seg" id="seg"><button data-view="week">주간</button><button data-view="day">일간</button><button data-view="todos">할 일</button></div></div><div class="sched-body" id="weekBody"><div class="weekstrip"><button class="wnav" id="wPrev" aria-label="이전 주">‹</button><div class="wdays" id="wdays"></div><button class="wnav" id="wNext" aria-label="다음 주">›</button></div><div class="list" id="weekList"></div></div><div class="sched-body" id="dayBody" hidden><div class="dayhead"><button class="wnav" id="dPrev" aria-label="이전 날">‹</button><strong id="dayLabel"></strong><button class="wnav" id="dNext" aria-label="다음 날">›</button></div><div class="list" id="dayList"></div></div><div class="sched-body" id="todoBody" hidden><div class="bar"><h2 id="todoTitle">함께 할 일</h2></div><div class="list" id="todos"></div></div></div></section>
 <section hidden id="settingsPage"><div class="panel glass"><h2 class="page-title">설정</h2>
 <div class="set-card theme-card"><div class="theme-head"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="9.2" cy="9.6" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.8" cy="9.6" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="14.6" r="1.1" fill="currentColor" stroke="none"/></svg></div><b>테마</b><small>홈 화면 분위기</small></div>
@@ -779,6 +869,15 @@ function renderDay(){
  const ev=data.events.filter(e=>e.date===selected).sort(byTime);
  $('dayList').innerHTML=ev.length?ev.map(eventRow).join(''):'<p class="empty">이 날은 일정이 없어요.</p>';
 }
+function renderAgenda(){
+ const d=dateOf(selected), ev=data.events.filter(e=>e.date===selected).sort(byTime);
+ $('agendaWd').textContent='일월화수목금토'.charAt(d.getDay())+'요일';
+ $('agendaNum').textContent=d.getDate();
+ $('agendaTitle').textContent=dayLabelOf(selected);
+ $('agendaCount').textContent=ev.length?ev.length+'개':'';
+ $('agendaList').innerHTML=ev.length?ev.map(e=>'<button class="agenda-row'+(e.time?'':' whole')+'" data-edit="'+esc(e.id)+'"><b>'+esc(e.time||'종일')+'</b><span class="grow">'+esc(e.title)+'</span><small>'+dot(e.owner)+esc(owner(e.owner))+'</small></button>').join(''):'<p class="agenda-empty">이 날은 일정이 없어요</p>';
+ const al=$('agendaList');al.classList.toggle('scrollable',al.scrollHeight>al.clientHeight+1);
+}
 function renderTodos(){
  const left=data.todos.filter(t=>!t.done).length;
  $('todoTitle').innerHTML='함께 할 일<small>'+left+'/'+data.todos.length+'</small>';
@@ -791,11 +890,12 @@ function render(){
  $('calendar').hidden=tab!=='calendar';$('schedule').hidden=tab!=='schedule';$('settingsPage').hidden=tab!=='settings';
  $('calTab').classList.toggle('active',tab==='calendar');$('schedTab').classList.toggle('active',tab==='schedule');$('setTab').classList.toggle('active',tab==='settings');$('fab').hidden=tab!=='schedule';document.body.classList.toggle('tab-settings',tab==='settings');
  $('fabLabel').textContent=(tab==='schedule'&&sview==='todos')?'할 일':'일정';
- const y=cursor.getFullYear(),m=cursor.getMonth(),offset=((new Date(y,m,1).getDay()-weekStartDay)+7)%7,days=new Date(y,m+1,0).getDate();
+ const y=cursor.getFullYear(),m=cursor.getMonth(),offset=((new Date(y,m,1).getDay()-weekStartDay)+7)%7,days=new Date(y,m+1,0).getDate(),rows=Math.max(5,Math.ceil((offset+days)/7));
  $('month').textContent=y+'년 '+(m+1)+'월';$('legend').innerHTML=owners.map(o=>'<span>'+dot(o)+o+'</span>').join('');
  let html=wdNames().map(w=>'<b class="weekday">'+w+'</b>').join('');
- for(let i=0;i<Math.max(35,Math.ceil((offset+days)/7)*7);i++){const d=new Date(y,m,1-offset+i),key=iso(d),ev=data.events.filter(e=>e.date===key).sort(byTime);
- html+='<button class="day '+(m!==d.getMonth()?'other ':'')+(today===key?'today':'')+'" data-date="'+key+'" aria-label="'+key+' 일정 '+ev.length+'개" aria-pressed="'+(selected===key)+'"><b>'+d.getDate()+'</b>'+ev.slice(0,3).map(e=>'<span class="ev">'+dot(e.owner)+esc(e.title)+'</span>').join('')+(ev.length>3?'<small>+'+(ev.length-3)+'</small>':'')+'</button>'}
+ const maxEv=rows>5?(theme==='paper'?2:1):(theme==='paper'?3:2);
+ for(let i=0;i<rows*7;i++){const d=new Date(y,m,1-offset+i),key=iso(d),ev=data.events.filter(e=>e.date===key).sort(byTime);
+ html+='<button class="day '+(m!==d.getMonth()?'other ':'')+(today===key?'today':'')+'" data-date="'+key+'" aria-label="'+key+' 일정 '+ev.length+'개" aria-pressed="'+(selected===key)+'"><b>'+d.getDate()+'</b>'+ev.slice(0,maxEv).map(e=>'<span class="ev">'+dot(e.owner)+esc(e.title)+'</span>').join('')+(ev.length>maxEv?'<small>+'+(ev.length-maxEv)+'</small>':'')+'</button>'}
  $('grid').innerHTML=html;
  $('seg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.view===sview));
  $('weekBody').hidden=sview!=='week';$('dayBody').hidden=sview!=='day';$('todoBody').hidden=sview!=='todos';
@@ -807,7 +907,7 @@ function render(){
  const mh=[];if(data.settings.startDate)mh.push(data.settings.startDate.replace(/-/g,'.'));if(data.settings.coupleNote)mh.push('“'+data.settings.coupleNote+'”');
  $('metaHint').textContent=mh.join(' ')||'설정하기';
  $('manageBody').hidden=!manageOpen;$('manageToggle').classList.toggle('down',!manageOpen);
- renderWeek(today);renderDay();renderTodos();
+ renderWeek(today);renderDay();renderTodos();renderAgenda();
 }
 async function api(c,action,body){
  const u=new URL(c.url),opt={redirect:'follow',credentials:'omit',cache:'no-store'};
@@ -848,7 +948,8 @@ $('wPrev').onclick=()=>{weekStart=addDays(weekStart||startOfWeek(selected),-7);r
 $('wNext').onclick=()=>{weekStart=addDays(weekStart||startOfWeek(selected),7);render()};
 $('dPrev').onclick=()=>{selected=addDays(selected,-1);cursor=dateOf(selected);weekStart=null;render()};
 $('dNext').onclick=()=>{selected=addDays(selected,1);cursor=dateOf(selected);weekStart=null;render()};
-$('weekList').onclick=openEdit;$('dayList').onclick=openEdit;
+$('weekList').onclick=openEdit;$('dayList').onclick=openEdit;$('agendaList').onclick=openEdit;
+$('agendaAdd').onclick=()=>eventForm();
 $('note').onclick=()=>modal('우리 한마디',input('사귄 날','startDate','date',data.settings.startDate)+input('우리 한마디','coupleNote','text',data.settings.coupleNote,'maxlength="100"'),f=>mutate('saveSettings',{settings:{...data.settings,...f}}));
 $('count').onclick=()=>$('note').click();
 const todoForm=()=>modal('함께 할 일',input('할 일','title','text','','required maxlength="150"')+ownerField('Us'),f=>{if(!f.title.trim())throw Error('할 일을 입력해 주세요.');return mutate('saveTodo',{todo:{...f,title:f.title.trim(),id:id(),done:false}})});
@@ -861,7 +962,8 @@ const openApi=()=>modal('연결 설정','<p class="muted">'+(config.url?'공유 
 $('calTab').onclick=()=>{tab='calendar';render()};$('schedTab').onclick=()=>{tab='schedule';render()};$('setTab').onclick=()=>{tab='settings';render()};
 $('startSeg').onclick=e=>{const b=e.target.closest('[data-start]');if(!b)return;startPage=b.dataset.start;write('startPage',startPage);render();
  notice(startPage==='cover'?'다음부터는 표지부터 시작할게요':'다음부터는 '+(startPage==='schedule'?'일정':'달력')+'으로 바로 열려요')};
-$('themeOpts').onclick=e=>{const b=e.target.closest('[data-theme-opt]');if(!b)return;const t=b.dataset.themeOpt;if(t===theme)return;applyTheme(t);notice(t==='paper'?'종이 다이어리 테마로 바꿨어요.':'물빛 유리 테마로 바꿨어요.')};
+$('themeOpts').onclick=e=>{const b=e.target.closest('[data-theme-opt]');if(!b)return;const t=b.dataset.themeOpt;if(t===theme)return;applyTheme(t);if(!$('app').hidden)render();
+ notice(t==='paper'?'종이 다이어리 테마로 바꿨어요.':'물빛 유리 테마로 바꿨어요.')};
 $('refreshBtn').onclick=()=>{if(!config.url){notice('기기 저장 모드예요. 서버 연결을 하면 새로고침할 수 있어요.');return}notice('새로 불러오는 중…');refresh()};
 $('editMeta').onclick=()=>$('note').click();
 $('copyLink').onclick=async()=>{if(!config.url){notice('먼저 서버 연결(API)을 설정해 주세요.');return}
