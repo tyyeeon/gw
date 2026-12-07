@@ -140,7 +140,7 @@ main{
 .day{
   position:relative;align-self:stretch;min-width:0;min-height:0;
   display:flex;flex-direction:column;align-items:flex-start;gap:1px;
-  padding:4px 5px;border-radius:12px;text-align:left;overflow:hidden;
+  padding:6px 7px 5px;border-radius:12px;text-align:left;overflow:hidden;
   color:#16374d;font-size:16.5px;
   background:linear-gradient(174deg,rgba(255,255,255,.72),rgba(242,253,255,.52));
   border:1px solid rgba(255,255,255,.82);
@@ -379,7 +379,6 @@ label input[type=checkbox]{display:inline;width:auto;margin:0}
 @media(max-width:360px){
   .monthswitch h2{font-size:18px}
   .legend{gap:6px;padding:5px 8px;font-size:11px}
-  .day{font-size:14px;padding:5px 6px;border-radius:11px}
   .grid{gap:3px}
   .banner button{max-width:52vw;font-size:14px}
 }
@@ -394,11 +393,17 @@ label input[type=checkbox]{display:inline;width:auto;margin:0}
 
 /* narrow phones: compact but keep two event lines readable */
 @media(max-width:480px){
-  .day{padding:3px 3px 4px}
+  .day{padding:6px 6px 5px}
   .day b{font-size:16px}
   .day .ev{font-size:9px;line-height:1.26;letter-spacing:-.055em}
   .day .ev .dot{width:3.5px;height:3.5px;margin-right:1.5px}
   .day small{font-size:8px;right:3px;top:3px}
+}
+@media(max-width:360px){
+  .day{font-size:14.5px;padding:5px 4px 4px;border-radius:10px}
+  .day .ev{font-size:8.5px;letter-spacing:-.06em}
+  .day .ev .dot{width:3px;height:3px;margin-right:1px}
+  .day small{right:2px;top:2px}
 }
 
 </style></head><body>
@@ -480,7 +485,7 @@ function render(){
  $('count').textContent=Number.isFinite(diff)?(diff>=0?'D+'+(diff+1):'D'+diff):'시작일 설정';
  $('note').textContent='✎ '+(s.coupleNote||'우리 한마디');
  $('calendar').hidden=tab!=='calendar';$('schedule').hidden=tab!=='schedule';$('settingsPage').hidden=tab!=='settings';
- $('calTab').classList.toggle('active',tab==='calendar');$('schedTab').classList.toggle('active',tab==='schedule');$('setTab').classList.toggle('active',tab==='settings');$('fab').hidden=tab==='settings';document.body.classList.toggle('tab-settings',tab==='settings');
+ $('calTab').classList.toggle('active',tab==='calendar');$('schedTab').classList.toggle('active',tab==='schedule');$('setTab').classList.toggle('active',tab==='settings');$('fab').hidden=tab!=='schedule';document.body.classList.toggle('tab-settings',tab==='settings');
  $('fabLabel').textContent=(tab==='schedule'&&sview==='todos')?'할 일':'일정';
  const y=cursor.getFullYear(),m=cursor.getMonth(),offset=((new Date(y,m,1).getDay()-weekStartDay)+7)%7,days=new Date(y,m+1,0).getDate();
  $('month').textContent=y+'년 '+(m+1)+'월';$('legend').innerHTML=owners.map(o=>'<span>'+dot(o)+o+'</span>').join('');
