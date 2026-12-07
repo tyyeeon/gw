@@ -102,6 +102,18 @@ main{
   mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.34) 7%,rgba(0,0,0,.88) 19%,#000 34%,rgba(0,0,0,.90) 52%,rgba(0,0,0,.58) 68%,rgba(0,0,0,.24) 79%,rgba(0,0,0,.06) 88%,transparent 95%);
 }
 .hero h1{position:relative;font-size:clamp(30px,9vw,38px);font-weight:700;letter-spacing:-.07em;line-height:1;color:var(--ink)}
+/* D+ badge: sits inside the header's own space (absolute) so the card never moves */
+.dday{
+  position:absolute;right:12px;bottom:2px;z-index:3;
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:24px;padding:0 10px;border-radius:999px;white-space:nowrap;
+  font-size:11.5px;font-weight:700;letter-spacing:-.01em;line-height:1;color:#0d7f86;
+  background:linear-gradient(160deg,rgba(255,255,255,.74),rgba(232,252,253,.44));
+  border:1px solid rgba(255,255,255,.82);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.92),0 3px 10px rgba(16,110,130,.14);
+  -webkit-backdrop-filter:blur(9px) saturate(1.3);backdrop-filter:blur(9px) saturate(1.3);
+}
+.dday.set{color:rgba(12,104,114,.78);font-weight:650}
 
 /* ---------- calendar card ---------- */
 #calendar{flex:1 1 auto;min-height:0;display:flex;margin-top:6px}
@@ -151,8 +163,7 @@ main{
 }
 .day[aria-pressed=true] b{font-weight:700;color:#fff}
 .day[aria-pressed=true] .dot{box-shadow:0 0 0 1px rgba(255,255,255,.85)}
-.ev{display:block;flex:0 0 auto;width:calc(100% + 6px);max-width:none;margin:0 -3px;font-size:10px;line-height:1.28;font-weight:560;letter-spacing:-.035em;color:inherit;opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ev .et{font-style:normal;font-size:7.5px;font-weight:650;letter-spacing:-.05em;opacity:.8;margin-right:1.5px;font-variant-numeric:tabular-nums}
+.ev{display:block;flex:0 0 auto;width:calc(100% + 6px);max-width:none;margin:0 -3px;font-size:10.5px;line-height:1.24;font-weight:560;letter-spacing:-.045em;color:inherit;opacity:.92;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .day .ev .dot{width:5.5px;height:5.5px;margin-right:2px;vertical-align:.3px;box-shadow:0 0 0 .5px rgba(255,255,255,.6)}
 .day small{position:absolute;right:5px;top:5px;font-size:8.5px;line-height:1;color:inherit;opacity:.6}
 
@@ -367,6 +378,8 @@ label input[type=checkbox]{display:inline;width:auto;margin:0}
   body{background:#12313a linear-gradient(160deg,#173f38,#152f44) fixed}
   body::before{opacity:.34}
   body::after{background:linear-gradient(180deg,#132f38 0,rgba(19,47,56,.55) 18px,rgba(19,47,56,0) 56px),linear-gradient(178deg,rgba(18,46,52,.90),rgba(16,42,56,.92))}
+  .dday{color:#cdfaf5;background:linear-gradient(160deg,rgba(58,104,112,.62),rgba(34,72,84,.5));border-color:rgba(150,215,220,.32);box-shadow:inset 0 1px 0 rgba(210,255,255,.2),0 3px 10px rgba(6,30,38,.3)}
+  .dday.set{color:rgba(200,240,238,.78)}
   .glass,dialog,nav,.agenda-block,.legend{
     background:linear-gradient(152deg,rgba(46,88,96,.62),rgba(28,60,72,.52));
     border-color:rgba(140,205,210,.34);
@@ -431,16 +444,16 @@ label input[type=checkbox]{display:inline;width:auto;margin:0}
 
 /* narrow phones: compact but keep two event lines readable */
 @media(max-width:480px){
-  .day{padding:5px 6px 4px}
+  .day{padding:5px 4px 4px}
   .day b{font-size:16px}
-  .day .ev{font-size:9px;line-height:1.26;letter-spacing:-.055em}
-  .day .ev .dot{width:3.5px;height:3.5px;margin-right:1.5px}
+  .day .ev{font-size:10px;line-height:1.22;letter-spacing:-.06em}
+  .day .ev .dot{width:5px;height:5px;margin-right:1px}
   .day small{font-size:8px;right:3px;top:3px}
 }
 @media(max-width:360px){
   .day{font-size:14.5px;padding:5px 4px 4px;border-radius:10px}
-  .day .ev{font-size:8.5px;letter-spacing:-.06em}
-  .day .ev .dot{width:3px;height:3px;margin-right:1px}
+  .day .ev{font-size:9.5px;letter-spacing:-.06em}
+  .day .ev .dot{width:4.5px;height:4.5px;margin-right:1px}
   .day small{right:2px;top:2px}
 }
 
@@ -539,6 +552,12 @@ html[data-theme="paper"] .hero .art{display:none}
 html[data-theme="paper"] .hero h1{display:none}
 html[data-theme="paper"] .hero-logo{display:block;width:74px;height:auto;margin-left:10px}
 html[data-theme="paper"] .hero-brush{display:block;width:58px;height:auto;margin:-6px 0 4px 14px}
+html[data-theme="paper"] .dday{
+  right:16px;bottom:2px;color:var(--paper-ink);font-weight:650;
+  background:rgba(255,255,255,.72);border:1px solid var(--paper-line);
+  box-shadow:0 1px 2px rgba(120,100,95,.06);-webkit-backdrop-filter:none;backdrop-filter:none;
+}
+html[data-theme="paper"] .dday.set{color:var(--paper-muted)}
 
 /* --- month --- */
 html[data-theme="paper"] #calendar{margin-top:2px}
@@ -583,11 +602,10 @@ html[data-theme="paper"] .day[aria-pressed=true] b{
   box-shadow:inset 0 0 0 1.5px var(--paper-date-ring);
 }
 html[data-theme="paper"] .day .ev{
-  width:100%;margin:0;font-size:9px;line-height:1.3;font-weight:500;letter-spacing:-.03em;
+  width:100%;margin:0;font-size:9.5px;line-height:1.3;font-weight:500;letter-spacing:-.04em;
   color:var(--o);opacity:1;text-align:center;
 }
 html[data-theme="paper"] .day .ev .dot{width:5px;height:5px;margin-right:2px;vertical-align:.2px;box-shadow:none}
-html[data-theme="paper"] .day .ev .et{font-size:7.5px;font-weight:500;opacity:.76;margin-right:2px}
 html[data-theme="paper"] .day small{position:static;align-self:center;margin-top:1px;font-size:8px;color:var(--paper-muted);opacity:.9;line-height:1.1}
 
 /* --- paper: selected day agenda (number + rule + rose bars) --- */
@@ -778,7 +796,7 @@ html[data-theme="paper"] .danger{color:#B4575C}
 
 </style></head><body>
 <section class="cover" id="cover"><div class="cover-scene"><div class="art"></div><div class="cover-title"><h1>뀨유</h1><img class="paper-logo cover-logo" src="assets/paper/logo-kyuyu.svg" alt="뀨유"><img class="paper-brush cover-brush" src="assets/paper/brush-pink.svg" alt=""><div class="brand">GyuWoo</div></div><button class="primary" id="enter">시작하기</button></div></section>
-<main hidden id="app"><header class="hero"><div class="art"></div><h1>뀨유</h1><img class="paper-logo hero-logo" src="assets/paper/logo-kyuyu.svg" alt="뀨유"><img class="paper-brush hero-brush" src="assets/paper/brush-pink.svg" alt=""></header>
+<main hidden id="app"><header class="hero"><div class="art"></div><h1>뀨유</h1><img class="paper-logo hero-logo" src="assets/paper/logo-kyuyu.svg" alt="뀨유"><img class="paper-brush hero-brush" src="assets/paper/brush-pink.svg" alt=""><button class="dday" id="ddayChip" type="button" aria-label="사귄 날 설정"></button></header>
 <section id="calendar"><div class="panel glass"><div class="monthbar"><div class="monthswitch"><button id="prev" aria-label="이전 달">‹</button><h2 id="month"></h2><button id="next" aria-label="다음 달">›</button></div><div class="legend" id="legend"></div></div><div class="grid" id="grid"></div><div class="agenda-block glass" id="agendaBlock"><div class="agenda-head"><i id="agendaWd"></i><span class="num" id="agendaNum"></span><b id="agendaTitle"></b><small id="agendaCount"></small></div><div class="agenda-body"><div class="agenda-list" id="agendaList"></div></div><button type="button" class="agenda-add" id="agendaAdd" aria-label="이 날에 일정 추가"><span aria-hidden="true">＋</span><i>일정</i></button></div></div></section>
 <section hidden id="schedule"><div class="panel glass"><div class="sched-head"><h2>일정</h2><div class="seg" id="seg"><button data-view="week">주간</button><button data-view="day">일간</button><button data-view="todos">할 일</button></div></div><div class="sched-body" id="weekBody"><div class="weekstrip"><button class="wnav" id="wPrev" aria-label="이전 주">‹</button><div class="wdays" id="wdays"></div><button class="wnav" id="wNext" aria-label="다음 주">›</button></div><div class="list" id="weekList"></div></div><div class="sched-body" id="dayBody" hidden><div class="dayhead"><button class="wnav" id="dPrev" aria-label="이전 날">‹</button><strong id="dayLabel"></strong><button class="wnav" id="dNext" aria-label="다음 날">›</button></div><div class="list" id="dayList"></div></div><div class="sched-body" id="todoBody" hidden><div class="bar"><h2 id="todoTitle">함께 할 일</h2></div><div class="list" id="todos"></div></div></div></section>
 <section hidden id="settingsPage"><div class="panel glass"><h2 class="page-title">설정</h2>
@@ -787,7 +805,7 @@ html[data-theme="paper"] .danger{color:#B4575C}
 <div class="set-card"><div class="set-row"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/><circle cx="9" cy="6.5" r="1.8" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.8" fill="currentColor" stroke="none"/><circle cx="8" cy="17.5" r="1.8" fill="currentColor" stroke="none"/></svg></div><b>시작 화면</b><div class="seg small" id="startSeg"><button data-start="cover">표지</button><button data-start="calendar">달력</button><button data-start="schedule">일정</button></div></div></div>
 <div class="set-card"><div class="set-row"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></div><div class="col"><b>새로고침</b><small id="lastSync">마지막 불러옴 —</small></div><button class="pill" id="refreshBtn">새로고침</button></div></div>
 <div class="set-card"><div class="set-head"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 3 .9-1.6h3.2L14.5 3l2 .8 1.9-.3 1.6 2.8L18.8 8l.8 2-.3 1.9 2.8 1.6v3.2L19.3 18l-.8 2-1.7 1.2-1.9-.3-2 .8-.9 1.6h-3.2L7.9 21l-2-.8-1.9.3-1.6-2.8L3.6 16l-.8-2 .3-1.9-2.8-1.6V7.3L3.9 6l.8-2 1.7-1.2 1.9.3Z" transform="translate(1 0)"/><circle cx="12" cy="12" r="3"/></svg></div><b>관리</b><button class="chev" id="manageToggle" aria-label="관리 접기/펴기">⌃</button></div>
-<div id="manageBody"><button class="set-row link" id="editMeta"><span>사귄 날 · 우리 한마디</span><small id="metaHint"></small><i>›</i></button><button class="set-row link" id="copyLink"><span>새 기기 연결 링크 복사</span><i>›</i></button><button class="set-row link" id="apiRow"><span>서버 연결(API) 설정</span><i>›</i></button></div></div>
+<div id="manageBody"><button class="set-row link" id="editMeta"><span>사귄 날</span><small id="metaHint"></small><i>›</i></button><button class="set-row link" id="copyLink"><span>새 기기 연결 링크 복사</span><i>›</i></button><button class="set-row link" id="apiRow"><span>서버 연결(API) 설정</span><i>›</i></button></div></div>
 <div class="set-card"><div class="set-head"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".9" fill="currentColor" stroke="none"/></svg></div><b>정보</b></div>
 <div class="set-row"><span>시간대</span><small>KST</small></div>
 <button class="set-row link" id="saveRow"><span>저장</span><small id="saveStatus"></small></button>
@@ -841,7 +859,7 @@ const startOfWeek=k=>{const d=dateOf(k);d.setDate(d.getDate()-((d.getDay()-weekS
 const wdNames=()=>{const a='일월화수목금토';return Array.from({length:7},(_,i)=>a[(weekStartDay+i)%7])};
 const dayLabelOf=k=>dateOf(k).toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'short'});
 const eventRow=e=>'<button class="row" data-edit="'+esc(e.id)+'"><b>'+esc(e.time||'종일')+'</b><span class="grow">'+esc(e.title)+'</span><small>'+dot(e.owner)+owner(e.owner)+'</small></button>';
-const cellEv=e=>'<span class="ev">'+dot(e.owner)+(e.time?'<i class="et">'+esc(e.time)+'</i>':'')+esc(e.title)+'</span>';
+const cellEv=e=>'<span class="ev">'+dot(e.owner)+esc(e.title)+'</span>';
 function renderWeek(today){
  const start=weekStart||startOfWeek(selected), wd=wdNames();
  $('wdays').innerHTML=Array.from({length:7},(_,i)=>{const k=addDays(start,i),d=dateOf(k);
@@ -889,8 +907,10 @@ function render(){
  $('lastSync').textContent=lastSyncLabel();
  $('saveStatus').textContent=config.url?'구글 시트 「우리 달력 DB」':'기기 저장';
  $('apiRow').hidden=!!config.url;
- const mh=[];if(data.settings.startDate)mh.push(data.settings.startDate.replace(/-/g,'.'));if(data.settings.coupleNote)mh.push('“'+data.settings.coupleNote+'”');
+ const mh=[];if(data.settings.startDate)mh.push(data.settings.startDate.replace(/-/g,'.'));
  $('metaHint').textContent=mh.join(' ')||'설정하기';
+ const dc=$('ddayChip'),dn=daysSince(data.settings.startDate);
+ if(dc){dc.textContent=dn==null?'사귄 날 설정':'D+'+dn;dc.classList.toggle('set',dn==null)}
  $('manageBody').hidden=!manageOpen;$('manageToggle').classList.toggle('down',!manageOpen);
  renderWeek(today);renderDay();renderTodos();renderAgenda();
 }
@@ -935,7 +955,8 @@ $('dPrev').onclick=()=>{selected=addDays(selected,-1);cursor=dateOf(selected);we
 $('dNext').onclick=()=>{selected=addDays(selected,1);cursor=dateOf(selected);weekStart=null;render()};
 $('weekList').onclick=openEdit;$('dayList').onclick=openEdit;$('agendaList').onclick=openEdit;
 $('agendaAdd').onclick=()=>eventForm();
-const editMeta=()=>modal('우리 한마디',input('사귄 날','startDate','date',data.settings.startDate)+input('우리 한마디','coupleNote','text',data.settings.coupleNote,'maxlength="100"'),f=>mutate('saveSettings',{settings:{...data.settings,...f}}));
+const daysSince=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');if(!m)return null;const a=Date.UTC(+m[1],+m[2]-1,+m[3]),n=new Date(),b=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());return Math.round((b-a)/86400000)+1};
+const editMeta=()=>modal('사귄 날',input('사귄 날','startDate','date',data.settings.startDate),f=>mutate('saveSettings',{settings:{...data.settings,...f}}));
 const todoForm=()=>modal('함께 할 일',input('할 일','title','text','','required maxlength="150"')+ownerField('Us'),f=>{if(!f.title.trim())throw Error('할 일을 입력해 주세요.');return mutate('saveTodo',{todo:{...f,title:f.title.trim(),id:id(),done:false}})});
 $('fab').onclick=()=>(tab==='schedule'&&sview==='todos')?todoForm():eventForm();
 $('todos').onchange=e=>{const t=data.todos.find(x=>String(x.id)===e.target.dataset.toggle);if(t){const done=e.target.checked;e.target.checked=t.done;run(()=>mutate('saveTodo',{todo:{...t,done}}))}};
@@ -950,6 +971,7 @@ $('themeOpts').onclick=e=>{const b=e.target.closest('[data-theme-opt]');if(!b)re
  notice(t==='paper'?'종이 다이어리 테마로 바꿨어요.':'물빛 유리 테마로 바꿨어요.')};
 $('refreshBtn').onclick=()=>{if(!config.url){notice('기기 저장 모드예요. 서버 연결을 하면 새로고침할 수 있어요.');return}notice('새로 불러오는 중…');refresh()};
 $('editMeta').onclick=editMeta;
+$('ddayChip').onclick=editMeta;
 $('copyLink').onclick=async()=>{if(!config.url){notice('먼저 서버 연결(API)을 설정해 주세요.');return}
  const link=connectLink(),ok=await copyText(link);notice(ok?'새 기기 연결 링크를 복사했어요. 선우 님께 보내면 한 번에 연결돼요.':'복사하지 못했어요. 이 링크를 복사해 주세요: '+link)};
 $('apiRow').onclick=()=>openApi();
